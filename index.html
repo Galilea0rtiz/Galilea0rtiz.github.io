@@ -393,10 +393,17 @@ f.addEventListener('submit',async e=>{e.preventDefault();m.className='fmsg';
   const body={name:d.get('name'),email:d.get('email'),'Site for':d.get('site_type'),'About':d.get('about'),'Include':inc||'Not sure yet','Colors / vibe':d.get('style'),'Sites they like':d.get('inspo'),'Links to content':d.get('links'),'Timeline':d.get('timeline'),'Heard about me':d.get('referral'),
     _subject:'New website request: '+d.get('name')+' ('+d.get('site_type')+')',_replyto:d.get('email'),_template:'table',_captcha:'false'};
   const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Sending…';
-  try{const r=await fetch('https://formsubmit.co/ajax/gortizesparza@smu.edu',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
-    const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false||j.success==='false')throw 0;
-    f.innerHTML='<div class="done"><div class="sig">thank you!</div><h3>Your request is in.</h3><p class="sub">I\'ll email you at <b></b> within a couple of days to get started.</p></div>';f.querySelector('.done b').textContent=d.get('email');
-  }catch(_){btn.disabled=false;btn.textContent='Send my request →';m.className='fmsg err';m.innerHTML='That didn\'t send. Please try again, or email me at <a href="mailto:gortizesparza@smu.edu">gortizesparza@smu.edu</a>.'}
+  const summary=Object.entries(body).filter(([k,v])=>!k.startsWith('_')&&v).map(([k,v])=>k+': '+v).join('\n');
+  const mail='mailto:gortizesparza@smu.edu?subject='+encodeURIComponent(body._subject)+'&body='+encodeURIComponent(summary);
+  const fail=(why)=>{btn.disabled=false;btn.textContent='Send my request →';m.className='fmsg err';
+    m.innerHTML='That didn\'t send'+(why?' <small style="font-weight:400">('+why.replace(/[<>]/g,'')+')</small>':'')+'. <a href="'+mail+'">Send it by email instead</a>, your answers are already filled in.'};
+  let j={},r;
+  try{r=await fetch('https://formsubmit.co/ajax/gortizesparza@smu.edu',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+    j=await r.json().catch(()=>({}));}catch(_){return fail('network error')}
+  const msg=String(j.message||'');
+  if(/activat/i.test(msg)){btn.disabled=false;btn.textContent='Send my request →';m.className='fmsg';m.innerHTML='Almost there: this form is being set up and isn\'t accepting requests yet. <a href="'+mail+'">Send it by email instead</a>, your answers are already filled in.';console.warn('FormSubmit:',msg);return}
+  if(!r.ok||j.success===false||j.success==='false')return fail(msg||('error '+r.status));
+  f.innerHTML='<div class="done"><div class="sig">thank you!</div><h3>Your request is in.</h3><p class="sub">I\'ll email you at <b></b> within a couple of days to get started.</p></div>';f.querySelector('.done b').textContent=d.get('email');
 });})();
 </script>
 </section>
