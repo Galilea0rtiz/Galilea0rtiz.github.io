@@ -399,7 +399,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();m.className='fmsg';
   const fail=(why)=>{btn.disabled=false;btn.textContent='Send my request →';m.className='fmsg err';
     m.innerHTML='That didn\'t send'+(why?' <small style="font-weight:400">('+why.replace(/[<>]/g,'')+')</small>':'')+'. <a href="'+mail+'">Send it by email instead</a>, your answers are already filled in.'};
   let j={},r;
-  try{r=await fetch('https://formsubmit.co/ajax/galy.ortiz.esp@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+  try{const fd=new FormData();Object.entries(body).forEach(([k,v])=>fd.append(k,v||''));r=await fetch('https://formsubmit.co/ajax/galy.ortiz.esp@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:fd});
     j=await r.json().catch(()=>({}));}catch(_){return fail('network error')}
   const msg=String(j.message||'');
   if(/activat/i.test(msg)){btn.disabled=false;btn.textContent='Send my request →';m.className='fmsg';m.innerHTML='Almost there: this form is being set up and isn\'t accepting requests yet. <a href="'+mail+'">Send it by email instead</a>, your answers are already filled in.';console.warn('FormSubmit:',msg);return}
