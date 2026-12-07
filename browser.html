@@ -250,6 +250,7 @@ renderStart();
 const h=decodeURIComponent(location.hash.slice(1));
 const first=SITES.find(s=>s.id===h);
 newTab(first?first.url:(h.startsWith('http')?h:null));
+addEventListener('hashchange',()=>{const k=decodeURIComponent(location.hash.slice(1));const s=SITES.find(x=>x.id===k);const u=s?s.url:(k.startsWith('http')?k:null);if(u&&u!==cur(active))go(u)});
 </script>
 </body>
 </html>
