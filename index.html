@@ -369,24 +369,24 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(26,18,32,.1)}
       <label class="fl">Your name<input name="fi-sender-fullName" autocomplete="name" required></label>
       <label class="fl">Email<input name="fi-sender-email" type="email" autocomplete="email" required></label>
       <fieldset class="chips full"><legend>What's the site for?</legend>
-        <label><input type="radio" name="fi-radio-siteFor" value="Portfolio / job search" required><span>Portfolio / job search</span></label>
-        <label><input type="radio" name="fi-radio-siteFor" value="Creative work"><span>Creative work</span></label>
-        <label><input type="radio" name="fi-radio-siteFor" value="Small business"><span>Small business</span></label>
-        <label><input type="radio" name="fi-radio-siteFor" value="Event or club"><span>Event or club</span></label>
-        <label><input type="radio" name="fi-radio-siteFor" value="Something else"><span>Something else</span></label>
+        <label><input type="radio" name="fi-radio-purpose" value="Portfolio / job search" required><span>Portfolio / job search</span></label>
+        <label><input type="radio" name="fi-radio-purpose" value="Creative work"><span>Creative work</span></label>
+        <label><input type="radio" name="fi-radio-purpose" value="Small business"><span>Small business</span></label>
+        <label><input type="radio" name="fi-radio-purpose" value="Event or club"><span>Event or club</span></label>
+        <label><input type="radio" name="fi-radio-purpose" value="Something else"><span>Something else</span></label>
       </fieldset>
       <label class="fl full">Tell me about you or your business<small>What you do, who the site is for, and what you want visitors to do.</small><textarea name="fi-text-about" required></textarea></label>
       <fieldset class="chips full"><legend>What should it include? <small style="font-weight:400;color:var(--mute)">Pick any</small></legend>
-        <label><input type="checkbox" name="fi-checkbox-include[]" value="About me"><span>About me</span></label>
-        <label><input type="checkbox" name="fi-checkbox-include[]" value="Résumé / experience"><span>Résumé / experience</span></label>
-        <label><input type="checkbox" name="fi-checkbox-include[]" value="Projects / work gallery"><span>Projects / gallery</span></label>
-        <label><input type="checkbox" name="fi-checkbox-include[]" value="Services / pricing"><span>Services / pricing</span></label>
-        <label><input type="checkbox" name="fi-checkbox-include[]" value="Contact form"><span>Contact form</span></label>
-        <label><input type="checkbox" name="fi-checkbox-include[]" value="Social links"><span>Social links</span></label>
-        <label><input type="checkbox" name="fi-checkbox-include[]" value="Music / video"><span>Music / video</span></label>
+        <label><input type="checkbox" name="fi-checkbox-sections[]" value="About me"><span>About me</span></label>
+        <label><input type="checkbox" name="fi-checkbox-sections[]" value="Résumé / experience"><span>Résumé / experience</span></label>
+        <label><input type="checkbox" name="fi-checkbox-sections[]" value="Projects / work gallery"><span>Projects / gallery</span></label>
+        <label><input type="checkbox" name="fi-checkbox-sections[]" value="Services / pricing"><span>Services / pricing</span></label>
+        <label><input type="checkbox" name="fi-checkbox-sections[]" value="Contact form"><span>Contact form</span></label>
+        <label><input type="checkbox" name="fi-checkbox-sections[]" value="Social links"><span>Social links</span></label>
+        <label><input type="checkbox" name="fi-checkbox-sections[]" value="Music / video"><span>Music / video</span></label>
       </fieldset>
-      <label class="fl">Colors or vibe you like<input name="fi-text-colorsVibe" placeholder="e.g. deep red, clean, editorial"></label>
-      <label class="fl">Sites you like<small>Optional</small><input name="fi-text-sitesTheyLike" placeholder="Paste a link or two"></label>
+      <label class="fl">Colors or vibe you like<input name="fi-text-style" placeholder="e.g. deep red, clean, editorial"></label>
+      <label class="fl">Sites you like<small>Optional</small><input name="fi-text-inspiration" placeholder="Paste a link or two"></label>
       <label class="fl full">Links to your content<small>Résumé, LinkedIn, Instagram, photos, logo or a Drive folder</small><textarea name="fi-text-links" style="min-height:70px"></textarea></label>
       <div class="fl full"><span>Upload files <small>Optional</small></span><small>Photos, a logo, your résumé or any documents. Images, PDF, Word, PowerPoint or Excel, up to 25 MB total.</small>
         <label class="drop" id="drop"><input type="file" id="files" name="fi-file-uploads[]" multiple accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip">
@@ -394,7 +394,7 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(26,18,32,.1)}
           <b>Drop files here or <u>browse</u></b></label>
         <ul class="flist" id="flist"></ul></div>
       <label class="fl">When do you need it?<select name="fi-select-timeline"><option value="">Choose one</option><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>No rush</option></select></label>
-      <label class="fl">How did you hear about me?<small>Optional</small><input name="fi-text-heardAbout"></label>
+      <label class="fl">How did you hear about me?<small>Optional</small><input name="fi-text-referral"></label>
       <input class="hp" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
     </div>
     <div class="btns" style="margin-top:22px"><button class="b p" type="submit">Send my request →</button></div>
@@ -426,8 +426,8 @@ f.addEventListener('submit',async e=>{e.preventDefault();m.className='fmsg';
   if(f.website_url.value)return;
   if(picked.reduce((a,b)=>a+b.size,0)>MAX){m.className='fmsg err';m.textContent='Your files are over 25 MB total. Remove some, or share a Google Drive link instead.';return}
   const d=new FormData(f);d.delete('fi-file-uploads[]');picked.forEach(x=>d.append('fi-file-uploads[]',x,x.name));d.delete('website_url');
-  const lines=[['Name','fi-sender-fullName'],['Email','fi-sender-email'],['Site for','fi-radio-siteFor'],['About','fi-text-about'],['Colors / vibe','fi-text-colorsVibe'],['Sites they like','fi-text-sitesTheyLike'],['Links','fi-text-links'],['Timeline','fi-select-timeline'],['Heard about me','fi-text-heardAbout']].map(([l,k])=>d.get(k)?l+': '+d.get(k):'').filter(Boolean);
-  const inc=d.getAll('fi-checkbox-include[]');if(inc.length)lines.splice(4,0,'Include: '+inc.join(', '));
+  const lines=[['Name','fi-sender-fullName'],['Email','fi-sender-email'],['Site for','fi-radio-purpose'],['About','fi-text-about'],['Colors / vibe','fi-text-style'],['Sites they like','fi-text-inspiration'],['Links','fi-text-links'],['Timeline','fi-select-timeline'],['Heard about me','fi-text-referral']].map(([l,k])=>d.get(k)?l+': '+d.get(k):'').filter(Boolean);
+  const inc=d.getAll('fi-checkbox-sections[]');if(inc.length)lines.splice(4,0,'Include: '+inc.join(', '));
   if(picked.length)lines.push('Files: '+picked.map(x=>x.name).join(', ')+' (attach them to this email)');
   const mail='mailto:galy.ortiz.esp@gmail.com?subject='+encodeURIComponent('Website request: '+d.get('fi-sender-fullName'))+'&body='+encodeURIComponent(lines.join('\n'));
   const btn=f.querySelector('button[type=submit]');
