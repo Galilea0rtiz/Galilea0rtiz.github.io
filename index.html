@@ -478,6 +478,10 @@ f.addEventListener('submit',async e=>{e.preventDefault();m.className='fmsg';
     <p class="big">I'm interested in UI/UX, product development and sales engineering, and I have a passion for translating business requirements into intuitive, customer-focused technology.</p>
     <p>At Systemware I did both sides of that: building enterprise software with engineers, and joining customer discovery meetings to understand what clients actually needed. At SMU I study Creative Computation, where code and art meet.</p>
     <p>Outside of class you'll find me reading comic books, finding new music and at the gym. My comic-book Wrapped concept came straight from those loves: I want to find new ways to represent people through technology.</p>
+    <div class="nowplay">
+      <p class="np-k"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>On repeat while I build</p>
+      <iframe title="Galy's playlist on Spotify" src="https://open.spotify.com/embed/playlist/4NgPhyhjpKj9ZY13rVn37M?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
   </div>
   <div class="vals">
     <div class="val"><b>01</b><div><h3>Understand the person first</h3><p>Discovery calls taught me to start with what people need, not what the tool can do.</p></div></div>
@@ -577,5 +581,35 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <p class="mail">School: <a href="mailto:gortizesparza@smu.edu" style="color:inherit">gortizesparza@smu.edu</a> · Personal &amp; website requests: <a href="mailto:galy.ortiz.esp@gmail.com" style="color:inherit">galy.ortiz.esp@gmail.com</a></p>
 </div></section>
 <footer><div class="in"><span>© 2026 Galilea Ortiz Esparza</span><span>Dallas, Texas · Designed and built with care</span></div></footer>
+<style>
+.nowplay{margin-top:26px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#fff4f6,#fff);border:1px solid #ffd3dc;box-shadow:0 20px 50px -30px rgba(150,10,45,.45)}
+.nowplay iframe{display:block;border-radius:14px;border:0}
+.np-k{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:600;color:#8a0f2a}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:16px}
+.eq i{width:4px;background:#e0153c;border-radius:2px;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.7s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+.mfab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.mfab button{display:flex;align-items:center;gap:9px;height:48px;padding:0 18px 0 14px;border:0;border-radius:99px;background:#1a1220;color:#fff;font:600 15px Outfit,system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 30px -10px rgba(26,18,32,.55)}
+.mfab button:hover{background:#e0153c}
+.mfab button .eq i{background:#ff7a93}
+.mfab .mini{width:min(340px,calc(100vw - 36px));border-radius:16px;overflow:hidden;box-shadow:0 20px 50px -15px rgba(26,18,32,.5);background:#121212}
+.mfab .mini[hidden]{display:none}
+.mfab .mini iframe{display:block;border:0}
+@media (prefers-reduced-motion:reduce){.eq i{animation:none;height:10px}}
+</style>
+<div class="mfab" id="mfab">
+  <div class="mini" id="mini" hidden></div>
+  <button type="button" id="mbtn" aria-expanded="false" aria-controls="mini"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="mlbl">Play my playlist</span></button>
+</div>
+<script>
+(()=>{const b=document.getElementById('mbtn'),m=document.getElementById('mini'),l=document.getElementById('mlbl');
+b.addEventListener('click',()=>{const open=m.hidden;
+  if(open&&!m.firstChild){m.innerHTML='<iframe title="Galy\'s playlist on Spotify" src="https://open.spotify.com/embed/playlist/4NgPhyhjpKj9ZY13rVn37M?utm_source=generator&theme=0" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>'}
+  m.hidden=!open;b.setAttribute('aria-expanded',open);l.textContent=open?'Hide player':'Play my playlist'});
+// hide the floating button while the request form is on screen so it never covers Send
+const req=document.getElementById('request');if(req&&'IntersectionObserver' in window){new IntersectionObserver(e=>{document.getElementById('mfab').style.display=e[0].isIntersecting&&m.hidden?'none':''},{threshold:.15}).observe(req)}
+})();
+</script>
 </body>
 </html>
