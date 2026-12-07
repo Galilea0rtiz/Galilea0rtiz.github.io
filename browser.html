@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>galilea browser · sites I've built</title>
+<meta name="description" content="Browse the websites and apps Galilea Ortiz Esparza has designed and built, live, in one place.">
+<meta name="theme-color" content="#1a1220">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1a1220;--mute:#6b6070;--line:#ece3e8;--red:#e0153c;--om:linear-gradient(100deg,#ff2d55,#c8102e 50%,#ff7a59);--soft:#fff4f6;--chrome:#f6eff2}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:15px/1.5 Outfit,system-ui,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 15% -10%,#ffd9e1,transparent 60%),radial-gradient(900px 500px at 110% 110%,#ffe3d6,transparent 60%),#fbf6f8;display:flex;flex-direction:column;padding:clamp(0px,1.6vw,22px)}
+button,input{font:inherit;color:inherit}
+.sig{font-family:"Dancing Script",cursive;background:var(--om);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.win{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(120,10,40,.35),0 0 0 1px rgba(26,18,32,.08)}
+@media(max-width:640px){body{padding:0}.win{border-radius:0}}
+
+/* tab strip */
+.strip{display:flex;align-items:flex-end;gap:6px;padding:10px 10px 0;background:var(--chrome);min-height:48px}
+.dots{display:flex;gap:7px;padding:0 8px 14px 4px;flex:none}
+.dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.tabs{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;gap:8px;min-width:0;max-width:220px;flex:0 1 200px;height:38px;padding:0 8px 0 12px;border:0;border-radius:12px 12px 0 0;background:transparent;cursor:pointer;position:relative;color:var(--mute)}
+.tab:hover{background:#efe4e9}
+.tab[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 -1px 0 rgba(26,18,32,.06)}
+.tab .fav{width:18px;height:18px;border-radius:6px;flex:none;display:grid;place-items:center;font:700 11px Outfit,system-ui,sans-serif;color:#fff;background:var(--c,var(--red))}
+.tab .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;font-size:13.5px;flex:1;text-align:left}
+.tab .x{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:15px;line-height:1;opacity:.6}
+.tab .x:hover{background:#f1dbe2;opacity:1}
+.newtab{width:34px;height:34px;margin-bottom:3px;border:0;border-radius:50%;background:transparent;font-size:22px;cursor:pointer;flex:none;color:var(--mute)}
+.newtab:hover{background:#efe4e9;color:var(--ink)}
+
+/* toolbar */
+.bar{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.ic{width:36px;height:36px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer;flex:none}
+.ic:hover:not(:disabled){background:var(--soft)}
+.ic:disabled{opacity:.3;cursor:default}
+.ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+form.url{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:99px;background:var(--chrome);border:2px solid transparent}
+form.url:focus-within{background:#fff;border-color:#ffb3c2}
+form.url svg{width:14px;height:14px;flex:none;stroke:#3a9b5c;fill:none;stroke-width:2.2}
+form.url input{flex:1;min-width:0;border:0;background:transparent;outline:0;font-size:14px}
+.ext{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:99px;text-decoration:none;font-weight:600;font-size:13.5px;background:var(--ink);color:#fff;flex:none}
+.ext:hover{background:var(--red)}
+@media(max-width:640px){.ext span{display:none}.ext{padding:0 11px}.dots{display:none}#fwd{display:none}}
+
+/* viewport */
+.view{flex:1;min-height:0;position:relative;background:#fff}
+.view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.view iframe[hidden]{display:none}
+.load{position:absolute;left:0;top:0;height:3px;width:0;background:var(--om);z-index:3;transition:width .6s ease,opacity .3s}
+.ok{position:absolute;inset:auto 12px 12px auto;z-index:4;max-width:320px;padding:12px 14px;border-radius:14px;background:var(--ink);color:#fff;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.ok a{color:#ffb3c2;font-weight:600}
+.ok[hidden]{display:none}
+
+/* start page */
+.home{position:absolute;inset:0;overflow:auto;padding:clamp(28px,6vw,70px) clamp(18px,5vw,60px) 50px}
+.home[hidden]{display:none}
+.hello{text-align:center;max-width:720px;margin:0 auto 34px}
+.hello .sig{font-size:clamp(54px,9vw,88px);line-height:1;display:inline-block;padding:0 .1em}
+.hello h1{font:800 clamp(24px,3.4vw,34px)/1.1 Outfit,system-ui,sans-serif;letter-spacing:-.02em;margin:10px 0 8px}
+.hello p{color:var(--mute);margin:0 auto;max-width:52ch}
+.search{display:flex;max-width:560px;margin:22px auto 0;height:52px;border-radius:99px;background:var(--chrome);border:2px solid transparent;align-items:center;padding:0 8px 0 20px}
+.search:focus-within{border-color:#ffb3c2;background:#fff}
+.search input{flex:1;border:0;background:transparent;outline:0;font-size:15.5px;min-width:0}
+.search button{height:38px;padding:0 18px;border:0;border-radius:99px;background:var(--om);color:#fff;font-weight:600;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;max-width:1080px;margin:0 auto}
+.tile{all:unset;box-sizing:border-box;display:flex;flex-direction:column;border-radius:18px;background:#fff;border:1px solid var(--line);overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px -16px rgba(150,10,45,.35)}
+.tile:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.tile .art{height:120px;background:var(--g);position:relative;display:grid;place-items:center}
+.tile .art b{font:800 30px/1 Outfit,system-ui,sans-serif;color:#fff;letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.18)}
+.tile .art .k{position:absolute;top:10px;left:10px;font:600 11px Outfit,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.22);padding:4px 9px;border-radius:99px}
+.tile .tx{padding:14px 16px 16px}
+.tile h2{font:700 16.5px/1.25 Outfit,system-ui,sans-serif;margin:0 0 4px}
+.tile p{margin:0;color:var(--mute);font-size:13.5px}
+.tile .u{display:block;margin-top:8px;font-size:12px;color:#a0919a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile.you{border:2px dashed #ffb3c2;background:var(--soft)}
+.tile.you .art{background:none;height:100px}
+.tile.you .art b{color:var(--red);text-shadow:none;font-size:44px}
+.foot{text-align:center;color:var(--mute);font-size:13.5px;margin-top:34px}
+.foot a{color:var(--red);font-weight:600}
+</style>
+</head>
+<body>
+<div class="win" role="application" aria-label="galilea browser">
+  <div class="strip">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <button class="newtab" id="newtab" aria-label="New tab" title="New tab">+</button>
+  </div>
+  <div class="bar">
+    <button class="ic" id="back" aria-label="Back" title="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="ic" id="fwd" aria-label="Forward" title="Forward"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button class="ic" id="reload" aria-label="Reload" title="Reload"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
+    <button class="ic" id="home" aria-label="Start page" title="Start page"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button>
+    <form class="url" id="urlform" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Address" placeholder="Search my sites or type a github.io address">
+    </form>
+    <a class="ext" id="ext" href="#" target="_blank" rel="noopener" title="Open in a new tab"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Open</span></a>
+  </div>
+  <div class="view" id="view">
+    <div class="load" id="load"></div>
+    <div class="home" id="start"></div>
+    <div class="ok" id="note" hidden></div>
+  </div>
+</div>
+
+<script>
+const BASE='https://galilea0rtiz.github.io/';
+const SITES=[
+  {id:'lauren',name:'Lauren Smith · Portfolio',short:'Lauren',kind:'Client site',url:BASE+'laurensmith.website/',desc:'Marketing portfolio with a deep-red editorial look and a play-music button.',c:'#9b0f2b',g:'linear-gradient(135deg,#5c0818,#b3132f 55%,#e8435f)'},
+  {id:'galilea',name:'Galilea · Goals app',short:'Galilea app',kind:'App',url:BASE+'galilea/?demo=1',desc:'Fitness, school and friends leaderboard in one app. Opens in demo mode.',c:'#e0153c',g:'linear-gradient(135deg,#ff2d55,#c8102e 55%,#ff7a59)'},
+  {id:'wrapped',name:'Spotify Wrapped · Comic concept',short:'Wrapped',kind:'UX concept',url:BASE+'wrapped.html',desc:'A swipeable comic-book take on Spotify Wrapped, plus the case study.',c:'#1db954',g:'linear-gradient(135deg,#0d3b22,#1db954 60%,#b7f5cf)'},
+  {id:'crossroads',name:'Crossroads · Life map',short:'Crossroads',kind:'Web app',url:'https://crossroad-six.vercel.app/',desc:'Real life experiences mapped as a live, searchable graph.',c:'#5b3cc4',g:'linear-gradient(135deg,#1e1450,#5b3cc4 55%,#a88bff)'},
+  {id:'portfolio',name:'galilea · Portfolio',short:'Portfolio',kind:'My site',url:BASE,desc:'My own portfolio: work, experience and websites I build.',c:'#1a1220',g:'linear-gradient(135deg,#1a1220,#4a2036 55%,#e0153c)'}
+];
+const $=s=>document.querySelector(s);
+const tabsEl=$('#tabs'),view=$('#view'),urlIn=$('#url'),load=$('#load'),note=$('#note'),start=$('#start'),ext=$('#ext');
+let tabs=[],active=null,seq=0;
+
+function siteFor(u){return SITES.find(s=>u&&(u===s.url||u.replace(/[?#].*$/,'')===s.url.replace(/[?#].*$/,'')))}
+function pretty(u){return u?u.replace(/^https?:\/\//,'').replace(/\/$/,''):''}
+
+function renderStart(){
+  start.innerHTML=`<div class="hello"><span class="sig">galilea</span>
+    <h1>Every site I've built, live in one place.</h1>
+    <p>Click any site to open it in a tab. They're real and working, so scroll, tap and play around.</p>
+    <form class="search" id="sform" role="search"><input id="sin" aria-label="Search my sites" placeholder="Search sites, or paste a github.io link"><button>Go</button></form></div>
+  <div class="grid">${SITES.map(s=>`<button class="tile" data-id="${s.id}" style="--g:${s.g}">
+      <span class="art"><span class="k">${s.kind}</span><b>${s.short}</b></span>
+      <span class="tx"><h2>${s.name}</h2><p>${s.desc}</p><span class="u">${pretty(s.url)}</span></span></button>`).join('')}
+    <a class="tile you" href="index.html#sites"><span class="art"><b>+</b></span>
+      <span class="tx"><h2>Your site could be next</h2><p>I build websites for anyone: portfolios, creatives and small businesses.</p><span class="u" style="color:var(--red);font-weight:600">Request yours →</span></span></a>
+  </div>
+  <p class="foot">Built by Galilea Ortiz Esparza · <a href="index.html">Back to my portfolio</a></p>`;
+  start.querySelectorAll('.tile[data-id]').forEach(b=>b.onclick=e=>{
+    const s=SITES.find(x=>x.id===b.dataset.id);
+    if(e.metaKey||e.ctrlKey) newTab(s.url); else go(s.url);
+  });
+  $('#sform').onsubmit=e=>{e.preventDefault();go(resolve($('#sin').value))};
+}
+
+function resolve(q){
+  q=(q||'').trim(); if(!q) return null;
+  const l=q.toLowerCase();
+  const hit=SITES.find(s=>(s.name+' '+s.short+' '+s.kind+' '+s.desc).toLowerCase().includes(l));
+  if(!/[./]/.test(q)) return hit?hit.url:null;
+  if(!/^https?:\/\//.test(q)) q='https://'+q;
+  try{new URL(q);return q}catch{return hit?hit.url:null}
+}
+
+function newTab(url){
+  const t={id:++seq,hist:[],idx:-1,frame:null};
+  if(!url){t.hist=[null];t.idx=0}
+  tabs.push(t); select(t); if(url) go(url); else showStart(); return t;
+}
+function closeTab(t){
+  const i=tabs.indexOf(t); if(t.frame) t.frame.remove(); tabs.splice(i,1);
+  if(!tabs.length) return newTab();
+  if(active===t) select(tabs[Math.max(0,i-1)]); else renderTabs();
+}
+function select(t){
+  active=t;
+  tabs.forEach(x=>x.frame&&(x.frame.hidden=x!==t));
+  const u=cur(t);
+  start.hidden=!!u; if(!u) urlIn.value='';
+  renderTabs(); sync();
+}
+function cur(t){return t.idx>=0?t.hist[t.idx]:null}
+
+function go(url,push=true){
+  if(!url){flash('No site matched that. Try "Lauren", "Galilea" or "Wrapped".');return}
+  const t=active;
+  if(push){t.hist=t.hist.slice(0,t.idx+1);t.hist.push(url);t.idx++}
+  start.hidden=true;
+  if(!t.frame){t.frame=document.createElement('iframe');t.frame.setAttribute('allow','autoplay; clipboard-write; fullscreen');view.appendChild(t.frame);
+    t.frame.addEventListener('load',()=>{if(t===active)done()});}
+  t.frame.hidden=false; t.frame.title=(siteFor(url)||{}).name||pretty(url);
+  t.frame.src=url; loading();
+  clearTimeout(t.warn); note.hidden=true;
+  if(!siteFor(url)) t.warn=setTimeout(()=>{if(t===active&&cur(t)===url)flash(`Some sites block being shown inside other pages. If this stays blank, <a href="${url}" target="_blank" rel="noopener">open it in a new tab ↗</a>`)},2500);
+  renderTabs(); sync();
+}
+function showStart(){
+  const t=active; if(t.frame) t.frame.hidden=true;
+  if(cur(t)!==null){t.hist=t.hist.slice(0,t.idx+1);t.hist.push(null);t.idx++}
+  start.hidden=false; start.scrollTop=0; renderTabs(); sync(); note.hidden=true;
+}
+function step(d){
+  const t=active,n=t.idx+d; if(n<0||n>=t.hist.length) return;
+  t.idx=n; const u=t.hist[n];
+  if(u) go(u,false); else {if(t.frame)t.frame.hidden=true;start.hidden=false;renderTabs();sync()}
+}
+
+function loading(){load.style.opacity=1;load.style.transition='none';load.style.width='0';requestAnimationFrame(()=>{load.style.transition='width 1.4s ease';load.style.width='75%'})}
+function done(){load.style.transition='width .25s';load.style.width='100%';setTimeout(()=>load.style.opacity=0,300)}
+function flash(h){note.innerHTML=h;note.hidden=false;clearTimeout(flash.t);flash.t=setTimeout(()=>note.hidden=true,7000)}
+
+function renderTabs(){
+  tabsEl.innerHTML='';
+  tabs.forEach(t=>{
+    const u=cur(t),s=siteFor(u),b=document.createElement('div');
+    b.className='tab';b.setAttribute('role','tab');b.tabIndex=0;b.setAttribute('aria-selected',t===active);
+    b.style.setProperty('--c',s?s.c:(u?'#8a7f86':'#e0153c'));
+    const label=s?s.short:(u?pretty(u):'Start page');
+    b.innerHTML=`<span class="fav">${s?s.short[0]:(u?'↗':'g')}</span><span class="t">${label}</span><span class="x" role="button" aria-label="Close ${label}" title="Close">×</span>`;
+    b.onclick=e=>{if(e.target.classList.contains('x')){e.stopPropagation();closeTab(t)}else select(t)};
+    b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(t)}};
+    b.onauxclick=e=>{if(e.button===1)closeTab(t)};
+    tabsEl.appendChild(b);
+  });
+  const a=tabsEl.children[tabs.indexOf(active)]; a&&a.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function sync(){
+  const t=active,u=cur(t);
+  if(document.activeElement!==urlIn) urlIn.value=u?pretty(u):'';
+  $('#back').disabled=t.idx<=0;
+  $('#fwd').disabled=t.idx>=t.hist.length-1;
+  $('#reload').disabled=!u;
+  ext.href=u||'index.html'; ext.style.visibility=u?'visible':'hidden';
+  document.title=(u?((siteFor(u)||{}).short||pretty(u))+' · ':'')+'galilea browser';
+  const q=u?(siteFor(u)?siteFor(u).id:u):'';
+  history.replaceState(null,'',q?'#'+encodeURIComponent(q):location.pathname);
+}
+
+$('#back').onclick=()=>step(-1);
+$('#fwd').onclick=()=>step(1);
+$('#reload').onclick=()=>{const t=active;if(t.frame&&cur(t)){t.frame.src=cur(t);loading()}};
+$('#home').onclick=showStart;
+$('#newtab').onclick=()=>newTab();
+$('#urlform').onsubmit=e=>{e.preventDefault();go(resolve(urlIn.value));urlIn.blur()};
+urlIn.onfocus=()=>urlIn.select();
+urlIn.onblur=()=>sync();
+document.addEventListener('keydown',e=>{
+  const m=e.metaKey||e.ctrlKey;
+  if(m&&e.key.toLowerCase()==='t'){e.preventDefault();newTab()}
+  if(m&&e.key.toLowerCase()==='l'){e.preventDefault();urlIn.focus()}
+});
+
+renderStart();
+// open the site named in the link (browser.html#lauren), otherwise the start page
+const h=decodeURIComponent(location.hash.slice(1));
+const first=SITES.find(s=>s.id===h);
+newTab(first?first.url:(h.startsWith('http')?h:null));
+</script>
+</body>
+</html>
