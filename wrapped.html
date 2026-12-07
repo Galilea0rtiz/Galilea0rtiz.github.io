@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrapped: The Comic Edition · Galilea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Outfit:wght@400;600;800&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, playful, pop-culture — a year-in-review you read like a comic.
+   IDEA: a single comic issue; every page turn reveals a new stat, Wrapped-story pacing.
+   PICTURE: speed lines, halftone, starbursts, neon city scenes, all drawn in CSS/SVG.
+   COLOUR and TYPE: deep violet, lavender, hot pink, cyan, acid yellow on ink; Bangers + Rubik.
+   LAYOUT: one 9:16 phone page centered; full-bleed on phones; tap or swipe to turn. */
+:root{color-scheme:dark;--ink:#140a26;--deep:#2a0a6b;--vio:#5b2bd1;--lav:#b08ae0;--pink:#ff3ea5;--cyan:#2ee6f0;--yel:#f7f03c;--lime:#8dff6a;--org:#ff8a3d;--paper:#fff5fb}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#1a0640;color:#fff;font:16px/1.4 Rubik,system-ui,sans-serif;overflow-x:clip}
+.hero{min-height:100dvh;display:grid;place-items:center;position:relative}
+.bg{position:fixed;inset:0;background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,255,255,.10) 0 1deg,transparent 1deg 7deg),radial-gradient(circle at 50% 45%,#5b2bd1,#1a0640 70%)}
+.k{font-family:Bangers,Impact,sans-serif;letter-spacing:.02em;line-height:.95;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<style>
+.wrap{position:relative;display:flex;align-items:center;gap:22px}
+.book{position:relative;width:min(calc((100dvh - 32px)*9/16),500px,calc(100vw - 16px));aspect-ratio:9/16;container-type:size;perspective:1800px;border:4px solid var(--ink);border-radius:14px;box-shadow:10px 10px 0 var(--ink),0 30px 80px rgba(0,0,0,.55);background:var(--ink);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.side{width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);background:var(--yel);color:var(--ink);font:28px/1 Bangers,sans-serif;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.side:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@media(max-width:560px){.book{width:100vw;height:100dvh;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}.side{display:none}}
+.bars{position:absolute;top:2.6cqw;left:3.5cqw;right:3.5cqw;z-index:10;display:flex;gap:.8cqw;pointer-events:none}
+.bars i{flex:1;height:.9cqw;border-radius:9px;background:rgba(255,255,255,.35);box-shadow:0 0 0 .25cqw rgba(20,10,38,.5)}
+.bars i.done{background:#fff}
+.meta{position:absolute;top:5cqw;left:3.5cqw;right:3.5cqw;z-index:10;display:flex;justify-content:space-between;font-size:4cqw;pointer-events:none;text-shadow:.3cqw .3cqw 0 var(--ink),-.2cqw -.2cqw 0 var(--ink)}
+.pg{position:absolute;inset:0;overflow:hidden;transform-origin:0 50%;backface-visibility:hidden;transition:transform .75s cubic-bezier(.25,.8,.25,1),visibility 0s;padding:13cqw 6cqw 7cqw;display:flex;flex-direction:column;gap:3cqw;background:var(--deep)}
+.pg>*{position:relative;z-index:1}
+.pg>.lay{position:absolute;inset:0;z-index:0;pointer-events:none}
+.pg::after{content:"";position:absolute;inset:0;z-index:40;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.1),rgba(0,0,0,.65));opacity:0;transition:opacity .75s}
+.pg.cur{z-index:3}.pg.next{z-index:2}.pg.later{visibility:hidden;z-index:1}
+.pg.past{z-index:4;transform:rotateY(-115deg);visibility:hidden;transition:transform .75s cubic-bezier(.25,.8,.25,1),visibility 0s .75s}
+.pg.past::after{opacity:1}
+.pg.drag{transition:none!important}
+.sp{background:repeating-conic-gradient(from 2deg at var(--x,50%) var(--y,45%),var(--a) 0 2.2deg,var(--b) 2.2deg 7deg)}
+.ht{background:radial-gradient(var(--hc,rgba(20,10,38,.3)) 30%,transparent 33%) 0 0/2.4cqw 2.4cqw}
+.h{font-family:Bangers,Impact,sans-serif;font-size:11cqw;line-height:.92;letter-spacing:.02em;color:#fff;-webkit-text-stroke:.5cqw var(--ink);paint-order:stroke fill;text-shadow:.7cqw .7cqw 0 var(--ink);text-wrap:balance;margin:0}
+.cap{align-self:flex-start;background:var(--yel);color:var(--ink);border:.6cqw solid var(--ink);font:4.4cqw/1.1 Bangers,sans-serif;letter-spacing:.03em;padding:1.2cqw 2.6cqw;box-shadow:.8cqw .8cqw 0 var(--ink)}
+.p{font-size:4.3cqw;line-height:1.35;margin:0;font-weight:600}
+.bub{background:#fff;color:var(--ink);border:.6cqw solid var(--ink);border-radius:5cqw;padding:2.6cqw 3.6cqw;font-weight:800;font-size:4.2cqw;position:relative}
+.bub::after{content:"";position:absolute;bottom:-3.4cqw;left:12cqw;border:1.8cqw solid transparent;border-top:2.4cqw solid var(--ink)}
+.panel{border:.8cqw solid var(--ink);box-shadow:1.2cqw 1.2cqw 0 var(--ink);background:#fff;color:var(--ink)}
+.bw{filter:drop-shadow(.7cqw 0 0 #140a26) drop-shadow(-.7cqw 0 0 #140a26) drop-shadow(0 .7cqw 0 #140a26) drop-shadow(0 -.7cqw 0 #140a26) drop-shadow(1.4cqw 1.4cqw 0 #140a26)}
+.burst{clip-path:var(--burst)}
+.art{aspect-ratio:1;border:.6cqw solid var(--ink);display:grid;place-items:center;overflow:hidden;container-type:inline-size;flex:none}
+.art b{font:26cqi/1 Bangers,sans-serif;-webkit-text-stroke:1.6cqi var(--ink);paint-order:stroke fill;transform:rotate(-8deg)}
+.btn{font:5cqw/1 Bangers,sans-serif;letter-spacing:.03em;background:var(--yel);color:var(--ink);border:.7cqw solid var(--ink);box-shadow:1cqw 1cqw 0 var(--ink);padding:2.6cqw 4cqw;cursor:pointer;min-height:44px}
+.btn:active{transform:translate(.6cqw,.6cqw);box-shadow:.4cqw .4cqw 0 var(--ink)}
+.demo{font-size:3.4cqw;opacity:.85;margin:0;font-weight:600}
+.pg:not(.on) .pop,.pg:not(.on) .rise{opacity:0}
+.on .pop{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both;animation-delay:var(--d,0s)}
+.on .rise{animation:rise .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes pop{from{transform:scale(.2) rotate(-14deg);opacity:0}}
+@keyframes rise{from{transform:translateY(9cqw);opacity:0}}
+</style>
+
+<header class="hero">
+<a class="home" href="index.html">← galilea · portfolio</a>
+<div class="wrap">
+<button class="side" id="prevB" aria-label="Previous page">‹</button>
+<main class="book" id="book" aria-live="polite">
+<div class="bars" id="bars"></div>
+<div class="meta k"><span>2026 WRAPPED</span><span id="pno">PAGE 1</span></div>
+
+<!-- 0 COVER -->
+<style>
+.cov{justify-content:center;align-items:center}
+.cov .bw{width:108cqw;margin:0 -10cqw}
+.cov .burst{aspect-ratio:1;background:radial-gradient(rgba(20,10,38,.55) 30%,transparent 33%) 0 0/2.4cqw 2.4cqw,radial-gradient(circle at 45% 40%,#c9a6f0,#9f74d6 60%,#7d4fc2);display:grid;place-items:center}
+.cov h1{margin:0;text-align:center;transform:rotate(-8deg);font-size:19cqw;line-height:.86;color:#fff;-webkit-text-stroke:.7cqw var(--ink);paint-order:stroke fill;text-shadow:0 0 3cqw #fff,0 0 6cqw #e9d8ff,1cqw 1cqw 0 var(--ink)}
+.cov .sub{text-align:center}
+.hint{font:5cqw Bangers,sans-serif;letter-spacing:.04em;text-shadow:.4cqw .4cqw 0 var(--ink);animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(2.5cqw)}}
+</style>
+<section class="pg sp cov" style="--a:#fff;--b:#2a0a6b" data-id="cover">
+  <div class="bw pop"><div class="burst"><h1 class="k ct"><span class="t1">YOUR</span><span class="t2">2026</span><span class="t3">WRAPPED</span></h1></div></div>
+  <div class="cap rise" style="--d:.45s;align-self:center">THE COMIC EDITION · ISSUE #2026</div>
+  <p class="hint rise" style="--d:.7s">Swipe to turn the page →</p>
+  <div class="issue rise" style="--d:.9s"><b>NO.</b><span>2026</span><i></i></div>
+  <div class="stamp pop" style="--d:1.1s">RATED L<small>for LOUD</small></div>
+</section>
+
+<!-- 1 FIRST SONG (feature 14) -->
+<style>
+.first{background:radial-gradient(circle at 50% 30%,#3b1590,#120533 75%)}
+.first .lay{background:radial-gradient(#fff 1px,transparent 1.5px) 0 0/7cqw 7cqw;opacity:.25}
+.count{position:relative;height:42cqw;display:grid;place-items:center}
+.count span{position:absolute;font:40cqw/1 Bangers,sans-serif;color:var(--yel);-webkit-text-stroke:1cqw var(--ink);paint-order:stroke fill;text-shadow:1.4cqw 1.4cqw 0 var(--pink);opacity:0}
+.on .count span{animation:cd .55s ease-out both;animation-delay:var(--d)}
+.on .count span.last{animation:cdlo 1.8s cubic-bezier(.2,1.2,.4,1) both;animation-delay:var(--d)}
+@keyframes cdlo{0%{opacity:0;transform:scale(.2) rotate(-20deg)}25%{opacity:1;transform:rotate(-4deg)}75%{opacity:1;transform:rotate(-4deg)}100%{opacity:0;transform:scale(1.15) rotate(-4deg)}}
+.first .city{position:absolute;left:0;right:0;bottom:0;height:16%;z-index:0;opacity:.9;pointer-events:none}
+.first .city svg{width:100%;height:100%;display:block}
+.count{z-index:1}
+.beam{position:absolute;left:50%;top:50%;width:46cqw;height:240cqw;margin-left:-23cqw;transform-origin:50% 100%;clip-path:polygon(0 0,100% 0,53% 100%,47% 100%);background:linear-gradient(0deg,rgba(255,240,170,.6),rgba(255,240,170,.08) 85%);filter:blur(.5cqw);opacity:0;pointer-events:none;mix-blend-mode:screen}
+.sig{position:absolute;left:50%;top:50%;width:46cqw;aspect-ratio:1;translate:-50% -50%;border-radius:50%;opacity:0;display:grid;place-items:center;background:radial-gradient(circle,#fffbe0 0,#ffe98a 45%,#ffd23f 62%,rgba(255,210,63,.35) 70%,transparent 72%);box-shadow:0 0 12cqw rgba(255,226,122,.55)}
+.sig::after{content:"";position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(ellipse at 15% 80%,rgba(13,4,51,.6),transparent 30%),radial-gradient(ellipse at 90% 25%,rgba(13,4,51,.5),transparent 28%),radial-gradient(ellipse at 70% 95%,rgba(13,4,51,.45),transparent 25%)}
+.sig{border-radius:4cqw!important;background:none!important;width:44cqw!important;box-shadow:0 0 10cqw rgba(255,200,230,.55),0 0 3cqw rgba(255,233,138,.8)!important;transform:perspective(70cqw) rotateX(8deg)}
+.sig::before{content:"";position:absolute;inset:-30%;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(255,233,138,.45),rgba(255,62,165,.18) 45%,transparent 68%)}
+.sig .cover{position:absolute;inset:0;border-radius:4cqw;overflow:hidden;border:.5cqw solid rgba(255,246,194,.85)}
+.sig .cover svg,.pa svg{width:100%;height:100%;display:block}
+.sig::after{z-index:2;pointer-events:none}
+.on .beam{animation:flick .9s linear both 3.2s,sweep 1.5s cubic-bezier(.3,.7,.2,1) both 3.2s}
+.on .sig{animation:flick .9s linear both 4.4s,glow 2.4s ease-in-out 5.3s infinite alternate}
+@keyframes sweep{from{transform:rotate(-38deg)}to{transform:rotate(0)}}
+@keyframes flick{0%{opacity:0}12%{opacity:.85}17%{opacity:.1}26%{opacity:.95}31%{opacity:.35}45%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.on .beam,.on .sig{opacity:1}}
+@keyframes glow{to{box-shadow:0 0 18cqw rgba(255,200,230,.8),0 0 5cqw rgba(255,233,138,.95);filter:brightness(1.1)}}
+@keyframes cd{0%{opacity:0;transform:scale(2)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+@keyframes cdl{from{opacity:0;transform:scale(.2) rotate(-20deg)}to{opacity:1;transform:rotate(-4deg)}}
+.count span.last{font-size:17cqw;line-height:.9;text-align:center}
+.narr{margin:0;align-self:stretch;background:linear-gradient(135deg,#fff6a8,#ffd23f 60%,#ffb347);color:var(--ink);border-radius:1.6cqw;padding:2.6cqw 3.4cqw;font:italic 600 4.3cqw/1.35 Outfit,sans-serif;box-shadow:0 2cqw 6cqw rgba(13,4,51,.4)}
+.track{display:flex;gap:3.5cqw;align-items:center;padding:3cqw}
+.track .art{width:28cqw}
+.track h3{margin:0;font:8cqw/1 Bangers,sans-serif}
+.track p{margin:.6cqw 0 0;font-size:4cqw;font-weight:600}
+</style>
+<section class="pg first" data-id="first">
+  <div class="lay"></div>
+  <div class="cap rise">ISSUE #1 · THE FIRST TRACK</div>
+  <div class="city" id="firstCity" aria-hidden="true"></div>
+  <div class="count">
+    <div class="beam" aria-hidden="true"></div>
+    <div class="sig" role="img" aria-label="Searchlight projecting the Pagoda Lights album cover into the clouds"><div class="cover" id="sigCover"></div></div>
+    <span style="--d:.2s">3</span><span style="--d:.75s">2</span><span style="--d:1.3s">1</span><span class="last" style="--d:1.85s">OUR STORY<br>BEGINS…</span>
+  </div>
+  <p class="narr rise" style="--d:4.9s">January 1, 2026. 12:00:47 AM.<br>The city was asleep. Then a light cut through the clouds, and one listener pressed play on…</p>
+  <div class="panel track rise" style="--d:5.3s" id="firstTrack"></div>
+  <p class="p rise" style="--d:5.6s">Your origin story began in neon. You've played it 251 times since.</p>
+  <p class="demo rise" style="--d:5.8s">Demo listener · all data is made up</p>
+</section>
+
+<!-- 2 MINUTES (feature 4) -->
+<style>
+.mins{justify-content:center}
+.mins .bw{margin:0 -8cqw}
+.mins .burst{aspect-ratio:1.15;background:radial-gradient(rgba(255,62,165,.5) 30%,transparent 33%) 0 0/2.4cqw 2.4cqw,var(--yel);display:grid;place-content:center;text-align:center;color:var(--ink)}
+.mins .num{font:21cqw/.9 Bangers,sans-serif;color:var(--pink);-webkit-text-stroke:.8cqw var(--ink);paint-order:stroke fill;text-shadow:1cqw 1cqw 0 var(--ink)}
+.mins .lbl{font:7cqw/1 Bangers,sans-serif}
+.mins .intro{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5cqw;padding:0 8cqw;text-align:center;opacity:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(13,4,51,.55),transparent 70%)}
+.mins.on .intro{animation:intro 3s cubic-bezier(.3,.7,.2,1) both}
+@keyframes intro{0%{opacity:0;transform:translateY(5cqw)}14%{opacity:1;transform:none}82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8cqw) scale(.95)}}
+.mins .mw{font:20cqw/.9 Bangers,Impact,sans-serif;letter-spacing:.02em;background:linear-gradient(180deg,#fff6a8,#f7f03c 45%,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1cqw 2.5cqw rgba(13,4,51,.6));transform:rotate(-5deg)}
+.mins .intro .narr{font-size:4.8cqw}
+.mins .dots{display:flex;gap:2.4cqw}
+.mins .dots i{width:2.6cqw;height:2.6cqw;border-radius:50%;background:#fff;opacity:.3}
+.mins.on .dots i{animation:dt 1.2s ease-in-out infinite}
+.mins.on .dots i:nth-child(2){animation-delay:.2s}.mins.on .dots i:nth-child(3){animation-delay:.4s}
+@keyframes dt{40%{opacity:1;transform:translateY(-1.4cqw)}}
+
+</style>
+<section class="pg sp mins" style="--a:#ff3ea5;--b:#ffe3f1" data-id="mins">
+  <div class="intro" aria-hidden="false">
+    <div class="mw">MEANWHILE…</div>
+    <p class="narr">As the months rolled on, your story kept unfolding at a steady pace: about 187 minutes of music, every single day.</p>
+    <div class="dots"><i></i><i></i><i></i></div>
+  </div>
+  <h2 class="h rise" style="--d:3s">So how long was the whole saga?</h2>
+  <div class="bw pop" style="--d:3.3s"><div class="burst"><div class="num" id="minNum" data-to="68412">0</div><div class="lbl">MINUTES LISTENED</div></div></div>
+  <div class="panel rise" style="--d:6.1s;padding:3cqw 3.6cqw"><p class="p">That's 47 days of nonstop sound, more than 98% of listeners in Dallas.</p></div>
+</section>
+
+<!-- 3 TOP SONGS (feature 3) -->
+<style>
+.pg>.ov{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4.5cqw;padding:0 8cqw;text-align:center;opacity:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(13,4,51,.6),rgba(13,4,51,.15) 75%)}
+.on>.ov{animation:ovk var(--len,3s) cubic-bezier(.3,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes ovk{0%{opacity:0;transform:translateY(5cqw)}14%{opacity:1;transform:none}84%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8cqw) scale(.95)}}
+.mw{font:15cqw/.92 Bangers,Impact,sans-serif;letter-spacing:.02em;background:linear-gradient(180deg,#fff6a8,#f7f03c 45%,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1cqw 2.5cqw rgba(13,4,51,.6));transform:rotate(-5deg)}
+.ov .narr{font-size:4.8cqw}
+.pg>.spot{background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,255,255,.09) 0 2deg,transparent 2deg 9deg),radial-gradient(circle at 50% 45%,rgba(255,62,165,.55),rgba(13,4,51,.92) 70%)}
+.spot .art{width:58cqw;box-shadow:0 0 10cqw rgba(255,62,165,.6),0 3cqw 8cqw rgba(13,4,51,.6)}
+.on>.spot .art{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--d) + .2s)}
+.spot h3{margin:0;font:15cqw/.9 "Bebas Neue",Outfit,sans-serif;background:linear-gradient(90deg,#fff,#ffd0ee 50%,#bdf7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.spot p{margin:0;font-size:4.4cqw;font-weight:600}
+.songs{background:#7b5bc9}
+.songs .lay{background:linear-gradient(115deg,#d9c8ff 0 30%,transparent 30% 32%,#9c7ee0 32% 64%,transparent 64% 66%,#d9c8ff 66%);opacity:.6}
+.list{display:flex;flex-direction:column;gap:2.2cqw}
+.row{display:flex;align-items:center;gap:3cqw;padding:1.6cqw 2.4cqw 1.6cqw 1.6cqw}
+.row .rk{font:10cqw/1 Bangers,sans-serif;width:7cqw;text-align:center;color:var(--vio)}
+.row .art{width:14cqw}
+.row .tt{flex:1}
+.row .tt b{display:block;font:6.4cqw/1 Bangers,sans-serif;letter-spacing:.02em}
+.row .tt span{font-size:3.7cqw;font-weight:600}
+.row .pl{font:4.6cqw/1 Bangers,sans-serif;white-space:nowrap}
+.row.top{background:var(--yel)}
+</style>
+<section class="pg songs" data-id="songs">
+  <div class="lay"></div>
+  <div class="ov" style="--len:3s">
+    <div class="mw">ON THE BATTLEFIELD…</div>
+    <p class="narr">Out in the battlefield that is life, one song had your back through every single fight.</p>
+  </div>
+  <div class="ov spot" style="--d:2.9s;--len:3.4s">
+    <div class="cap" style="align-self:center">YOUR BATTLE ANTHEM</div>
+    <div id="songSpot"></div>
+    <h3>Overdrive</h3>
+    <p>DJ Kaiju · 412 plays · your #1 song of 2026</p>
+  </div>
+  <h2 class="h rise" style="--d:6.2s">Your top songs</h2>
+  <div class="list" id="songList"></div>
+</section>
+
+<!-- 4 TOP ARTISTS (feature 1) -->
+<style>
+.arts{background:linear-gradient(180deg,#3c1a8f,#1d0b52)}
+.arts .lay{background:repeating-linear-gradient(170deg,transparent 0 5cqw,rgba(46,230,240,.25) 5cqw 5.6cqw,transparent 5.6cqw 9cqw,rgba(255,62,165,.25) 9cqw 9.6cqw)}
+.no1{display:grid;grid-template-columns:38cqw 1fr;gap:3.6cqw;align-items:center;padding:3cqw;background:var(--paper)}
+.no1 .art{width:100%}
+.no1 h3{margin:0;font:10cqw/.95 Bangers,sans-serif;color:var(--pink);-webkit-text-stroke:.4cqw var(--ink);paint-order:stroke fill}
+.no1 p{margin:1cqw 0 0;font-size:3.9cqw;font-weight:600}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.card{padding:2.2cqw;display:flex;gap:2.4cqw;align-items:center}
+.card .art{width:13cqw}
+.card b{font:5.4cqw/1 Bangers,sans-serif;display:block}
+.card span{font-size:3.6cqw;font-weight:600}
+</style>
+<section class="pg arts" data-id="artists">
+  <div class="lay"></div>
+  <div class="ov" style="--len:3s">
+    <div class="mw">BUT WAIT…</div>
+    <p class="narr">Every hero needs backup. So who was your trusty sidekick?</p>
+  </div>
+  <div class="ov spot" style="--d:2.9s;--len:3.4s">
+    <div class="cap" style="align-self:center">YOUR TRUSTY SIDEKICK</div>
+    <div id="artSpot"></div>
+    <h3>Neon Koi</h3>
+    <p>9,840 minutes together · top 1% of their listeners</p>
+  </div>
+  <h2 class="h rise" style="--d:6.2s">Your top artists</h2>
+  <div class="panel no1 pop" style="--d:6.4s" id="no1"></div>
+  <div class="grid4" id="artGrid"></div>
+</section>
+
+<!-- ARTIST MESSAGE (classic Wrapped) -->
+<style>
+.msg{background:linear-gradient(170deg,#0d0433,#3b1590 40%,#c13ad6 75%,#ff9ed1);justify-content:center}
+.vid{position:relative;align-self:center;width:70cqw;border-radius:6cqw;overflow:hidden;box-shadow:0 0 12cqw rgba(255,62,165,.5),0 4cqw 10cqw rgba(13,4,51,.5);border:1px solid rgba(255,255,255,.4)}
+.vid .art{width:100%;border:0;border-radius:0;box-shadow:none}
+.vid .live{position:absolute;top:3cqw;left:3cqw;font:4cqw/1 "Bebas Neue",sans-serif;letter-spacing:.05em;background:#ff3ea5;border-radius:99px;padding:1.2cqw 2.4cqw}
+.wave{position:absolute;left:0;right:0;bottom:0;height:22cqw;display:flex;align-items:flex-end;justify-content:center;gap:1.2cqw;padding:3cqw;background:linear-gradient(0deg,rgba(13,4,51,.85),transparent)}
+.wave i{width:1.8cqw;border-radius:99px;background:linear-gradient(0deg,#2ee6f0,#fff);height:20%}
+.on .wave i{animation:wv .9s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.13s)}
+@keyframes wv{to{height:95%}}
+.msg .bub{font-weight:600;line-height:1.35}
+</style>
+<section class="pg msg" data-id="message">
+  <div class="cap rise" style="align-self:center">INCOMING TRANSMISSION</div>
+  <h2 class="h rise" style="--d:.2s;text-align:center">A message from your sidekick</h2>
+  <div class="vid pop" style="--d:.5s"><div id="msgArt"></div><span class="live">● NEON KOI</span><div class="wave"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i></div></div>
+  <div class="bub rise" style="--d:1.1s">“Hey, it's Neon Koi! You spent 9,840 minutes with us this year, which puts you in our top 1%. Thanks for riding through the night with us. See you on the rooftop.”</div>
+  <p class="demo rise" style="--d:1.4s;text-align:center">Fictional artist · in the real version this is a short video from your #1 artist</p>
+</section>
+
+<!-- 5 TOP ALBUMS (feature 2) -->
+<style>
+.albs{background:#fff;color:var(--ink)}
+.albs .h{color:var(--yel)}
+.agrid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.25fr 1fr 1fr;gap:2.6cqw}
+.ap{position:relative;border:.8cqw solid var(--ink);overflow:hidden;display:flex;align-items:flex-end}
+.ap:first-child{grid-column:1/-1}
+.ap .art{position:absolute;inset:0;border:0;aspect-ratio:auto}
+.ap .art b{font-size:18cqi}
+.ap figcaption{position:relative;margin:2cqw;background:#fff;border:.5cqw solid var(--ink);padding:1cqw 2cqw;font-size:3.6cqw;font-weight:600;line-height:1.15}
+.ap figcaption b{font:5cqw/1 Bangers,sans-serif;display:block}
+.ap:nth-child(2){transform:rotate(-1.5deg)}.ap:nth-child(5){transform:rotate(1.5deg)}
+.book .ap.top{border:.6cqw solid #ffd23f;box-shadow:0 0 0 .6cqw rgba(255,62,165,.6),0 0 10cqw rgba(255,210,63,.55),0 3cqw 8cqw rgba(13,4,51,.45)}
+.ap .badge{position:absolute;top:2.4cqw;right:2.4cqw;z-index:2;font:4.4cqw/1 "Bebas Neue",sans-serif;letter-spacing:.03em;color:#0d0433;background:linear-gradient(90deg,#f7f03c,#ff8a3d);border-radius:99px;padding:1.2cqw 2.6cqw;box-shadow:0 1cqw 3cqw rgba(13,4,51,.4)}
+.ap figcaption em{display:block;font-style:italic;font-weight:600;font-size:3.3cqw;color:#ffd0ee;margin-top:.4cqw}
+.book .ap.top figcaption{background:linear-gradient(90deg,rgba(255,62,165,.85),rgba(123,63,242,.85))}
+.book .ap.top figcaption em{color:#fff6a8}
+</style>
+<section class="pg albs ht" style="--hc:rgba(91,43,209,.18)" data-id="albums">
+  <div class="ov" style="--len:3s">
+    <div class="mw">PLOT TWIST…</div>
+    <p class="narr">Every hero's saga has a genre. Five albums wrote yours, but one of them set the whole storyline.</p>
+  </div>
+  <div class="ov spot" style="--d:2.9s;--len:3.6s">
+    <div class="cap" style="align-self:center">YOUR STORYLINE: NEON NOIR</div>
+    <div id="albSpot"></div>
+    <h3>Midnight Ramen</h3>
+    <p>Neon Koi · 63 hours played<br>A late-night mystery in a city that never sleeps.</p>
+  </div>
+  <h2 class="h rise" style="--d:6.4s">Your top albums</h2>
+  <div class="agrid" id="albGrid"></div>
+</section>
+
+<!-- TOP GENRES (classic Wrapped) -->
+<style>
+.gen{background:linear-gradient(170deg,#0d0433,#155e8a 40%,#7b3ff2 75%,#ff3ea5)}
+.gl{display:flex;flex-direction:column;gap:2.4cqw}
+.gr{position:relative;border-radius:4cqw;padding:2.6cqw 3.4cqw;overflow:hidden;border:1px solid rgba(255,255,255,.3);background:rgba(13,4,51,.35)}
+.gr::before{content:"";position:absolute;inset:0;width:0;background:var(--g);opacity:.9;transition:width 1.2s cubic-bezier(.2,.8,.3,1);transition-delay:var(--td)}
+.on .gr::before{width:var(--w)}
+.gr>*{position:relative}
+.gr b{font:7cqw/1 "Bebas Neue",sans-serif;letter-spacing:.02em;display:flex;justify-content:space-between}
+.gr>span{font-size:3.6cqw;font-weight:600;opacity:.95}
+.gfoot{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+.gfoot .panel{padding:2.6cqw 3cqw}
+.gfoot b{font:8cqw/1 "Bebas Neue",sans-serif;display:block}
+.gfoot span{font-size:3.5cqw;font-weight:600}
+</style>
+<section class="pg gen" data-id="genres">
+  <div class="ov" style="--len:3s">
+    <div class="mw">ACROSS THE MULTIVERSE…</div>
+    <p class="narr">You hopped between 31 genres this year. These are the five worlds you kept coming back to.</p>
+  </div>
+  <h2 class="h rise" style="--d:3s">Your top genres</h2>
+  <div class="gl" id="genList"></div>
+  <div class="gfoot rise" style="--d:5s">
+    <div class="panel"><b>31</b><span>genres explored, up 9 from last year</span></div>
+    <div class="panel"><b>KAWAII FUTURE BASS</b><span>your most niche world</span></div>
+  </div>
+</section>
+
+<!-- 6 LISTENING AGE (feature 5) -->
+<style>
+.age{background:#9b2cf0}
+.reels{align-self:center;display:flex;gap:3cqw;padding:3cqw 4cqw;border-radius:6cqw;background:linear-gradient(160deg,rgba(13,4,51,.85),rgba(42,10,107,.85));border:1px solid rgba(255,255,255,.35);box-shadow:0 0 0 1.2cqw rgba(247,240,60,.35),0 0 12cqw rgba(255,62,165,.55),inset 0 0 6cqw rgba(0,0,0,.6);position:relative;overflow:hidden}
+.reel{height:44cqw;width:30cqw;overflow:hidden;border-radius:3cqw;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.14) 50%,rgba(255,255,255,.04));mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+.reel ol{list-style:none;margin:0;padding:0;transform:translateY(0)}
+.reel li{height:44cqw;display:grid;place-items:center;font:46cqw/1 "Bebas Neue",Impact,sans-serif;background:linear-gradient(180deg,#fffbd1,#f7f03c 45%,#2ee6f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.on .reel ol{animation:roll var(--t) cubic-bezier(.15,.75,.2,1.04) both 3.3s}
+@keyframes roll{to{transform:translateY(calc(var(--n) * -44cqw))}}
+.reels::after{content:"";position:absolute;left:0;right:0;height:1.2cqw;top:0;background:linear-gradient(90deg,transparent,#2ee6f0,#fff,#ff3ea5,transparent);box-shadow:0 0 4cqw #2ee6f0;opacity:0}
+.on .reels::after{animation:scan 1.1s ease-in-out 3.3s 3 alternate}
+@keyframes scan{0%{opacity:1;top:0}100%{opacity:1;top:calc(100% - 1.2cqw)}}
+.ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+.ev div{border-radius:3.6cqw;padding:2.4cqw;background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);font-size:3.5cqw;font-weight:600;line-height:1.2}
+.ev b{display:block;font:7cqw/1 "Bebas Neue",sans-serif;background:linear-gradient(90deg,#fff6a8,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.evh{font:5cqw/1 "Bebas Neue",sans-serif;letter-spacing:.04em;margin:0}
+</style>
+<section class="pg age" data-id="age">
+  <div class="ov" style="--len:3s">
+    <div class="mw">SUDDENLY…</div>
+    <p class="narr">A mysterious machine scanned every song you played this year to calculate your true listening age…</p>
+  </div>
+  <h2 class="h rise" style="--d:3s">Your listening age is</h2>
+  <div class="reels rise" style="--d:3.1s" role="img" aria-label="Listening age 27">
+    <div class="reel"><ol style="--n:22;--t:2.4s"><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li></ol></div>
+    <div class="reel"><ol style="--n:27;--t:3s"><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li></ol></div>
+  </div>
+  <div class="bub rise" style="--d:6.4s;align-self:center">Wait… I'm how old?!</div>
+  <p class="evh rise" style="--d:6.8s">THE EVIDENCE</p>
+  <div class="ev rise" style="--d:7s">
+    <div><b>2016</b>your peak music year</div>
+    <div><b>40%</b>of plays were throwbacks</div>
+    <div><b>#1 TBT</b>Chillwave Forever, on repeat</div>
+  </div>
+</section>
+
+<!-- 7 TIME MACHINE (feature 7) -->
+<style>
+.tm{background:linear-gradient(180deg,#5d2bb8,#2a0a6b)}
+.tm .lay{background:repeating-radial-gradient(ellipse at 50% 120%,transparent 0 4cqw,rgba(46,230,240,.35) 4cqw 5cqw,transparent 5cqw 8cqw,rgba(141,255,106,.25) 8cqw 9cqw,transparent 9cqw 12cqw,rgba(255,62,165,.3) 12cqw 13cqw)}
+.dial{display:flex;gap:1.6cqw}
+.dial button{flex:1;font:5.4cqw/1 Bangers,sans-serif;background:rgba(20,10,38,.6);color:#fff;border:.5cqw solid var(--cyan);padding:2.4cqw 0;cursor:pointer;min-height:44px}
+.dial button[aria-pressed=true]{background:var(--cyan);color:var(--ink);box-shadow:0 0 4cqw var(--cyan)}
+.yr{font:28cqw/.85 Bangers,sans-serif;text-align:center;color:#fff;text-shadow:0 0 3cqw var(--cyan),.8cqw 0 0 var(--pink),-.8cqw 0 0 var(--cyan)}
+.yr.glitch{animation:gl .4s steps(4)}
+@keyframes gl{25%{transform:translate(2cqw,-1cqw) skewX(12deg);filter:hue-rotate(90deg)}50%{transform:translate(-2cqw,1cqw)}75%{transform:skewX(-10deg);opacity:.6}}
+.tmc{padding:3cqw 3.4cqw;background:rgba(20,10,38,.75);border:.6cqw solid var(--cyan);box-shadow:1cqw 1cqw 0 var(--pink);color:#fff}
+.tmc b{font:6cqw/1 Bangers,sans-serif;color:var(--lime)}
+.dec{display:grid;grid-template-columns:9cqw 1fr 9cqw;gap:1.4cqw 2cqw;align-items:center;font:4.2cqw Bangers,sans-serif}
+.dec i{height:3cqw;background:var(--cyan);border:.4cqw solid var(--ink);display:block;transition:width .6s}
+.dec span:last-child{text-align:right}
+</style>
+<section class="pg tm" data-id="time">
+  <div class="lay"></div>
+  <h2 class="h rise">Time machine</h2>
+  <p class="p rise" style="--d:.15s">Your year traveled through five decades. Tap one to warp there.</p>
+  <div class="dial rise int" style="--d:.3s" id="dial"></div>
+  <div class="yr" id="yr">2016</div>
+  <div class="tmc rise" style="--d:.45s" id="tmc"></div>
+  <div class="dec rise" style="--d:.6s" id="decs"></div>
+</section>
+
+<!-- AUDIO AURA + PERSONALITY (classic Wrapped) -->
+<style>
+.aura{background:linear-gradient(180deg,#0d0433,#2a0a6b 55%,#3b1590)}
+.orbw{position:relative;align-self:center;width:66cqw;aspect-ratio:1;display:grid;place-items:center}
+.orb{position:absolute;inset:0;border-radius:50%;filter:blur(3cqw);background:radial-gradient(circle at 35% 35%,#ff3ea5 0,rgba(255,62,165,.6) 30%,transparent 62%),radial-gradient(circle at 68% 66%,#2ee6f0 0,rgba(46,230,240,.6) 30%,transparent 62%),radial-gradient(circle at 50% 50%,#b08ae0,transparent 70%)}
+.on .orb{animation:orb 6s ease-in-out infinite alternate}
+@keyframes orb{50%{transform:rotate(160deg) scale(1.08)}100%{transform:rotate(300deg) scale(.96)}}
+.orbw b{position:relative;text-align:center;font:13cqw/.9 "Bebas Neue",sans-serif;text-shadow:0 0 4cqw rgba(13,4,51,.8)}
+.moods{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+.moods .panel{padding:2.4cqw 3cqw;font-size:3.6cqw;font-weight:600}
+.moods b{font:6.4cqw/1 "Bebas Neue",sans-serif;display:block}
+.pers{padding:3cqw 3.4cqw}
+.pers b{font:8cqw/1 "Bebas Neue",sans-serif;display:block;background:linear-gradient(90deg,#fff6a8,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:1.6cqw;margin-top:1.6cqw}
+.chips span{font-size:3.4cqw;font-weight:600;border-radius:99px;padding:1cqw 2.4cqw;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3)}
+</style>
+<section class="pg aura" data-id="aura">
+  <div class="cap rise">YOUR AUDIO AURA</div>
+  <div class="orbw pop" style="--d:.2s"><div class="orb"></div><b>HYPE<br>+ DREAMY</b></div>
+  <div class="moods rise" style="--d:.8s">
+    <div class="panel"><b style="color:#ff7cc4">HYPE</b>Pink: you chase the drop and the big chorus.</div>
+    <div class="panel"><b style="color:#7ff3ff">DREAMY</b>Cyan: you drift into soft, late-night sounds.</div>
+  </div>
+  <div class="panel pers rise" style="--d:1.1s"><span style="font-size:3.6cqw;font-weight:600">Your listening personality</span><b>THE NIGHT-OWL EXPLORER</b>
+    <div class="chips"><span>Explorer: 214 new artists</span><span>Night owl: 61% after 9 PM</span><span>Replayer: 412 plays of #1</span></div></div>
+</section>
+
+<!-- 9 DANCE MOVE (feature 8) -->
+<style>
+.dz{background:repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,255,255,.09) 0 2deg,transparent 2deg 9deg),linear-gradient(170deg,#1b0657,#7b3ff2 35%,#ff3ea5 70%,#ff8a3d);gap:2.4cqw}
+.dz .ttl{display:flex;align-items:baseline;gap:2.4cqw;flex-wrap:wrap}
+.dz .ttl small{font:600 3.8cqw Outfit,sans-serif;color:#ffd0ee}
+.splash{position:relative;flex:1;min-height:0;border-radius:5cqw;overflow:hidden;border:.7cqw solid #fff;box-shadow:0 0 0 .7cqw #140a26,0 3cqw 8cqw rgba(13,4,51,.5);background:radial-gradient(rgba(20,10,38,.28) 30%,transparent 33%) 0 0/2.4cqw 2.4cqw,repeating-conic-gradient(from 0deg at 50% 55%,rgba(255,255,255,.22) 0 3deg,transparent 3deg 10deg),linear-gradient(180deg,#2ee6f0,#7b3ff2 55%,#ff3ea5)}
+.splash svg{position:absolute;left:50%;bottom:6%;height:78%;translate:-50% 0;overflow:visible;filter:drop-shadow(0 0 1.4cqw rgba(255,255,255,.45)) drop-shadow(.8cqw .8cqw 0 #140a26) drop-shadow(0 2cqw 3cqw rgba(13,4,51,.45))}
+.hf line{stroke:url(#limbG);stroke-width:12;stroke-linecap:round}.hf line.bk{stroke:url(#limbB)}.hf line.hl{stroke:rgba(255,255,255,.95);stroke-width:3.2}.hf circle.hd{fill:url(#headG);stroke:none}
+.hf .cape{fill:url(#capeG);stroke:#140a26;stroke-width:3}
+.hf .mask{fill:#ff3ea5}
+.hf .star{fill:#f7f03c}
+.hf g{transform-box:view-box}
+.on .hf .upper{transform-origin:100px 132px;animation:spr 2.2s infinite;animation-timing-function:steps(1,end)}
+.on .hf .cape{transform-origin:100px 72px;animation:cape .3s ease-in-out infinite alternate}
+@keyframes cape{from{transform:skewX(-7deg)}to{transform:skewX(7deg) scaleY(1.04)}}
+.on .hf .legs{animation:bob .275s ease-in-out infinite alternate}
+.hf .drop{stroke:none!important;fill:#7ff3ff}
+.on .hf .drop{animation:drp .55s linear infinite}
+.on .hf .drop:nth-child(2){animation-delay:-.14s}.on .hf .drop:nth-child(3){animation-delay:-.28s}.on .hf .drop:nth-child(4){animation-delay:-.41s}
+.hf .drop:nth-child(2){--dy:8px}.hf .drop:nth-child(3){--dy:-14px}.hf .drop:nth-child(4){--dy:2px}
+.rec .hf .upper{animation-duration:1.6s}
+.sfxw{position:absolute;font:9cqw/1 Bangers,Impact,sans-serif;color:#f7f03c;-webkit-text-stroke:.5cqw #140a26;paint-order:stroke fill;text-shadow:.8cqw .8cqw 0 #140a26;opacity:0;pointer-events:none}
+.on .sfxw{animation:sfxk 2.2s infinite both}
+.rec .sfxw{animation-duration:1.6s}
+@keyframes sfxk{0%{opacity:0;transform:scale(.3) rotate(var(--r))}4%{opacity:1;transform:scale(1.15) rotate(var(--r))}14%{opacity:1;transform:scale(1) rotate(var(--r))}20%,100%{opacity:0}}
+.tag{position:absolute;left:3cqw;top:3cqw;font:5cqw/1 "Bebas Neue",sans-serif;letter-spacing:.03em;background:#fff;color:#140a26;border-radius:2cqw;padding:1.4cqw 2.4cqw;transform:rotate(-4deg);box-shadow:.8cqw .8cqw 0 #140a26}
+.snd{position:absolute;left:3cqw;right:3cqw;bottom:3cqw;display:flex;align-items:center;gap:2cqw;font-size:3.5cqw;font-weight:600;background:rgba(13,4,51,.55);backdrop-filter:blur(8px);border-radius:99px;padding:1.4cqw 3cqw}
+.snd i{width:5cqw;height:5cqw;border-radius:50%;background:conic-gradient(#ff3ea5,#2ee6f0,#f7f03c,#ff3ea5);animation:spin 2s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(1turn)}}
+.recb{position:absolute;right:3cqw;top:3cqw;font:4.6cqw/1 "Bebas Neue",sans-serif;background:#ff2d55;border-radius:99px;padding:1.2cqw 2.6cqw;display:none}
+.rec .recb{display:block;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.rbar{position:absolute;left:0;top:0;height:1.4cqw;width:0;background:linear-gradient(90deg,#f7f03c,#ff3ea5)}
+.rec .rbar{animation:rb 15s linear forwards}
+@keyframes rb{to{width:100%}}
+.cd{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.cd span{grid-area:1/1;font:40cqw/1 Bangers,sans-serif;color:#fff;-webkit-text-stroke:1cqw #140a26;paint-order:stroke fill;opacity:0}
+.go3 .cd span{animation:cd .8s ease-out both}
+.go3 .cd span:nth-child(2){animation-delay:.8s}.go3 .cd span:nth-child(3){animation-delay:1.6s}
+@keyframes spr{0%{transform:rotate(-16deg)}9%{transform:rotate(-11deg)}18%{transform:rotate(-6deg)}27%{transform:rotate(-1deg)}36%{transform:rotate(4deg)}45%{transform:rotate(9deg)}54%{transform:rotate(14deg)}63%{transform:rotate(18deg);animation-timing-function:cubic-bezier(.5,0,.3,1)}100%{transform:rotate(-16deg)}}
+@keyframes bob{to{transform:translateY(5px)}}
+@keyframes drp{0%{transform:translate(0,0);opacity:1}100%{transform:translate(34px,var(--dy,-6px));opacity:0}}
+.mv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+.mv div{position:relative;border-radius:3cqw;border:.5cqw solid #fff;box-shadow:0 0 0 .5cqw #140a26;padding:2.2cqw;font-size:3.4cqw;font-weight:600;line-height:1.2;background:radial-gradient(rgba(20,10,38,.06) 30%,transparent 33%) 0 0/2cqw 2cqw,linear-gradient(160deg,#fffbe0,#ffe27a);color:#140a26;transform:rotate(var(--r))}
+.mv b{display:block;font:6.4cqw/1 Bangers,sans-serif;color:#ff3ea5;-webkit-text-stroke:.3cqw #140a26;paint-order:stroke fill}
+.chal{display:grid;grid-template-columns:1fr auto;gap:2.4cqw;align-items:center}
+.chal p{margin:0;font-size:3.6cqw;font-weight:600;line-height:1.3}
+</style>
+<section class="pg dz" data-id="dance">
+  <div class="cap rise">YOUR SIGNATURE MOVE</div>
+  <div class="ttl rise" style="--d:.15s"><h2 class="h" style="margin:0">The Sprinkler</h2><small>Neon Hero Edition</small></div>
+  <div class="splash pop" style="--d:.3s" id="splash">
+    <svg class="hf" viewBox="0 0 200 240" role="img" aria-label="Caped hero dancing the Sprinkler">
+      <defs>
+        <linearGradient id="capeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5fb4"/><stop offset=".55" stop-color="#c13ad6"/><stop offset="1" stop-color="#5b2bd1"/></linearGradient>
+        <linearGradient id="limbG" gradientUnits="userSpaceOnUse" x1="60" y1="20" x2="170" y2="230"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#ece6ff"/><stop offset="1" stop-color="#a993f0"/></linearGradient>
+        <linearGradient id="limbB" gradientUnits="userSpaceOnUse" x1="60" y1="20" x2="170" y2="230"><stop offset="0" stop-color="#d9ccff"/><stop offset="1" stop-color="#7d66d6"/></linearGradient>
+        <radialGradient id="headG" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#ece6ff"/><stop offset="1" stop-color="#9580e6"/></radialGradient>
+        <filter id="sb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+      <ellipse cx="102" cy="229" rx="46" ry="7" fill="rgba(13,4,51,.55)" filter="url(#sb)"/>
+      <g class="upper"><path class="cape" d="M90 70H110Q132 112 140 156Q120 146 100 156Q80 146 60 156Q68 112 90 70Z"/><path d="M100 76Q106 112 110 150M92 78Q86 112 80 148" stroke="rgba(13,4,51,.3)" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+      <g class="legs">
+        <line class="bk" x1="100" y1="132" x2="118" y2="180"/><line class="bk" x1="118" y1="180" x2="126" y2="226"/>
+        <line x1="100" y1="132" x2="84" y2="180"/><line x1="84" y1="180" x2="78" y2="226"/>
+        <line class="hl" x1="97" y1="138" x2="84" y2="174"/><line class="hl" x1="81" y1="186" x2="77" y2="218"/>
+      </g>
+      <g class="upper">
+        <line x1="100" y1="62" x2="100" y2="132"/>
+        <line class="hl" x1="96.5" y1="68" x2="96.5" y2="126"/>
+        <circle class="hd" cx="100" cy="40" r="20"/>
+        <ellipse cx="92" cy="31" rx="6" ry="4" fill="#fff" opacity=".9"/>
+        <rect class="mask" x="81" y="33" width="38" height="10" rx="5"/>
+        <rect x="84" y="34.5" width="20" height="2.5" rx="1.2" fill="#ffd0ee"/>
+        <path class="star" d="M100 86l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z"/>
+        <line x1="100" y1="78" x2="66" y2="56"/><line x1="66" y1="56" x2="86" y2="30"/>
+        <line class="hl" x1="94" y1="72" x2="70" y2="56"/><line class="hl" x1="67" y1="51" x2="81" y2="33"/>
+        <line x1="100" y1="78" x2="166" y2="76"/>
+        <line class="hl" x1="106" y1="73" x2="160" y2="71.5"/>
+        <g><circle class="drop" cx="176" cy="74" r="4"/><circle class="drop" cx="176" cy="80" r="3"/><circle class="drop" cx="176" cy="70" r="3"/><circle class="drop" cx="176" cy="76" r="3.5"/></g>
+      </g>
+    </svg>
+    <span class="sfxw" style="left:6%;top:30%;--r:-12deg;animation-delay:0s">TICK!</span>
+    <span class="sfxw" style="left:60%;top:22%;--r:8deg;animation-delay:.4s">TICK!</span>
+    <span class="sfxw" style="left:66%;top:50%;--r:-6deg;animation-delay:.8s">TICK!</span>
+    <span class="sfxw" style="left:8%;top:56%;--r:-10deg;animation-delay:1.4s;color:#7ff3ff">WHOOSH!</span>
+    <span class="tag">#SprinklerWrapped</span>
+    <span class="recb">● REC</span>
+    <div class="rbar"></div>
+    <div class="cd"><span>3</span><span>2</span><span>1</span></div>
+    <div class="snd"><i></i>Sound: Overdrive (sped up) · DJ Kaiju</div>
+  </div>
+  <div class="mv rise" style="--d:.5s">
+    <div style="--r:-1.5deg"><b>1. HAND!</b>One hand behind your head</div>
+    <div style="--r:1deg"><b>2. AIM!</b>Other arm straight out</div>
+    <div style="--r:-1deg"><b>3. TICK!</b>Tick, tick, tick… whoosh back</div>
+  </div>
+  <div class="chal rise int" style="--d:.7s">
+    <p id="chalT">Film your Sprinkler to your Wrapped sound and tag a friend. Every duet earns +25 Showdown points.</p>
+    <button class="btn" id="chalB">START THE CHALLENGE</button>
+  </div>
+</section>
+
+<!-- 10 SUPERPOWER (feature 13) -->
+<style>
+.pow{justify-content:flex-start}
+.pow .bw{margin:0 -4cqw}
+.pow .burst{aspect-ratio:1.6;background:radial-gradient(rgba(20,10,38,.4) 30%,transparent 33%) 0 0/2.4cqw 2.4cqw,var(--cyan);display:grid;place-content:center;text-align:center;color:var(--ink)}
+.pow .burst b{font:14cqw/.9 Bangers,sans-serif;color:#fff;-webkit-text-stroke:.6cqw var(--ink);paint-order:stroke fill;text-shadow:1cqw 1cqw 0 var(--pink)}
+.meters{display:flex;flex-direction:column;gap:1.8cqw;padding:3.4cqw}
+.meter{display:grid;grid-template-columns:28cqw 1fr 9cqw;gap:2cqw;align-items:center;font:4.6cqw Bangers,sans-serif}
+.meter i{height:3.6cqw;border:.5cqw solid var(--ink);background:#eee;display:block;overflow:hidden}
+.meter i span{display:block;height:100%;background:var(--pink);width:0;transition:width 1s cubic-bezier(.2,.8,.3,1)}
+.on .meter i span{width:var(--w)}
+.meter em{font-style:normal;text-align:right}
+</style>
+<section class="pg sp pow" style="--a:#5b2bd1;--b:#2a0a6b" data-id="power">
+  <div class="cap rise">YOUR SUPERPOWER</div>
+  <div class="bw pop" style="--d:.15s"><div class="burst"><b>TEMPO<br>SHIFT</b></div></div>
+  <div class="panel rise" style="--d:.45s;padding:3cqw 3.6cqw"><p class="p">You bend time to your BPM: slow it down for the 2 AM ballads, speed it up for the gym playlist.</p></div>
+  <div class="panel meters rise" style="--d:.6s">
+    <div class="meter"><span>ENERGY</span><i><span style="--w:88%"></span></i><em>88</em></div>
+    <div class="meter"><span>DANCEABILITY</span><i><span style="--w:81%"></span></i><em>81</em></div>
+    <div class="meter"><span>NIGHT OWL</span><i><span style="--w:92%"></span></i><em>92</em></div>
+    <div class="meter"><span>MOOD</span><i><span style="--w:54%"></span></i><em>54</em></div>
+  </div>
+</section>
+
+<!-- 11 HERO OR VILLAIN (feature 9) -->
+<style>
+.align{background:linear-gradient(155deg,#2ee6f0 0 50%,#140a26 50% 51%,#ff3ea5 51%)}
+.flip{flex:1;perspective:1400px;min-height:0;cursor:pointer;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left}
+.flip .in{position:relative;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.align.rev .flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:.8cqw solid var(--ink);box-shadow:1.4cqw 1.4cqw 0 var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3cqw;padding:5cqw;text-align:center}
+.front{background:radial-gradient(rgba(20,10,38,.4) 30%,transparent 33%) 0 0/2.4cqw 2.4cqw,var(--yel);color:var(--ink)}
+.front .q{font:30cqw/1 Bangers,sans-serif;color:#fff;-webkit-text-stroke:1cqw var(--ink);paint-order:stroke fill}
+.back{transform:rotateY(180deg);background:var(--paper);color:var(--ink);justify-content:flex-start}
+.back .hero{font:20cqw/.85 Bangers,sans-serif;color:var(--cyan);-webkit-text-stroke:.8cqw var(--ink);paint-order:stroke fill;text-shadow:1.2cqw 1.2cqw 0 var(--ink)}
+.split{display:flex;width:100%;height:7cqw;border:.6cqw solid var(--ink);font:4.6cqw/7cqw Bangers,sans-serif}
+.split span:first-child{background:var(--cyan);flex:64}.split span:last-child{background:var(--pink);color:#fff;flex:36}
+</style>
+<section class="pg align" data-id="align">
+  <h2 class="h rise">Hero or villain?</h2>
+  <button class="flip int rise" style="--d:.2s" id="flipBtn" aria-label="Reveal hero or villain">
+    <div class="in">
+      <div class="face front"><div class="q">?</div><div class="k" style="font-size:7cqw">TAP TO REVEAL YOUR ALIGNMENT</div><p class="p">Based on the mood, tempo and time of day of everything you played.</p></div>
+      <div class="face back">
+        <div class="k" style="font-size:5cqw">YOU ARE A</div>
+        <div class="hero">HERO</div>
+        <div class="k" style="font-size:7cqw;color:var(--vio)">ALIAS: THE MIDNIGHT FREQUENCY</div>
+        <div class="split"><span>HERO 64%</span><span>VILLAIN 36%</span></div>
+        <p class="p">Bright, high-energy anthems kept you on the good side. But at 2 AM your villain arc came out: Velvet Static on repeat, mood dial set to dark.</p>
+      </div>
+    </div>
+  </button>
+</section>
+
+<!-- 12 COMIC STORY (feature 10) -->
+<style>
+.story{background:#e8dcff;padding-bottom:5cqw}
+.story .h{font-size:9cqw}
+.cgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:2.2cqw;min-height:0}
+.cp{position:relative;border:.7cqw solid var(--ink);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:1.6cqw;color:var(--ink)}
+.cp .mo{align-self:flex-start;background:var(--yel);border:.4cqw solid var(--ink);font:3.8cqw/1 Bangers,sans-serif;padding:.8cqw 1.4cqw}
+.cp .sfx{position:absolute;right:2cqw;top:22%;font:9cqw/1 Bangers,sans-serif;color:#fff;-webkit-text-stroke:.5cqw var(--ink);paint-order:stroke fill;transform:rotate(-10deg)}
+.cp p{margin:0;background:#fff;border:.4cqw solid var(--ink);padding:1cqw 1.4cqw;font-size:3.4cqw;font-weight:600;line-height:1.2}
+.cp.dark p{background:#2b1150;color:#fff}
+</style>
+<section class="pg story" data-id="story">
+  <h2 class="h rise">Your 2026, issue by issue</h2>
+  <div class="cgrid" id="cgrid"></div>
+</section>
+
+<!-- 13 CAR CHASE (feature 11) -->
+<style>
+.chase{padding:0;gap:0;background:linear-gradient(180deg,#3b1590 0,#ff3ea5 45%,#ff8a3d 62%)}
+.scene{position:relative;flex:1;overflow:hidden}
+.sun{position:absolute;left:50%;top:20%;width:46cqw;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:repeating-linear-gradient(180deg,#f7f03c 0 3cqw,transparent 3cqw 4cqw),#f7f03c;mask:linear-gradient(180deg,#000 50%,transparent 100%);box-shadow:0 0 10cqw #f7f03c}
+.skyrow{position:absolute;left:0;width:200%;display:flex;animation:scroll var(--sd,22s) linear infinite}
+.skyrow svg{width:50%;height:100%;display:block}
+.far{bottom:30%;height:30%;opacity:.75;--sd:40s}
+.near{bottom:24%;height:36%;--sd:18s}
+.go .far{--sd:14s}.go .near{--sd:5s}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.road{position:absolute;left:0;right:0;bottom:0;height:24%;background:#1d0b3e;border-top:.8cqw solid var(--cyan);box-shadow:0 -1cqw 5cqw var(--cyan)}
+.road::before{content:"";position:absolute;left:0;right:0;top:45%;height:1.4cqw;background:repeating-linear-gradient(90deg,#f7f03c 0 10cqw,transparent 10cqw 20cqw) 0 0/20cqw 100%;animation:dash .6s linear infinite}
+.go .road::before{animation-duration:.18s}
+@keyframes dash{to{background-position:-20cqw 0}}
+.car{position:absolute;bottom:9%;width:40cqw;filter:drop-shadow(1cqw 1cqw 0 var(--ink))}
+.car.me{left:46%;animation:wob .35s ease-in-out infinite alternate}
+.car.rival{left:2%;width:34cqw;bottom:11%;animation:wob .3s ease-in-out infinite alternate-reverse}
+.go .car.rival{animation:chaseR 2.4s ease-in-out infinite}
+@keyframes wob{to{transform:translateY(-.8cqw) rotate(-1deg)}}
+@keyframes chaseR{50%{transform:translateX(9cqw)}}
+.streaks{position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 6cqw,rgba(255,255,255,.35) 6cqw 6.3cqw,transparent 6.3cqw 13cqw);mask:linear-gradient(90deg,transparent,#000 30%,transparent 80%);opacity:0;transition:opacity .4s}
+.go .streaks{opacity:1;animation:str .3s linear infinite}
+@keyframes str{to{transform:translateX(-10cqw)}}
+.vroom{position:absolute;top:auto;bottom:30%;left:auto;right:4cqw;font:12cqw/1 Bangers,sans-serif;color:var(--yel);-webkit-text-stroke:.7cqw var(--ink);paint-order:stroke fill;text-shadow:1.2cqw 1.2cqw 0 var(--ink);transform:rotate(-10deg)}
+.chhead{position:absolute;top:13cqw;left:6cqw;right:6cqw}
+.np{margin:0 4cqw 5cqw;display:grid;grid-template-columns:16cqw 1fr auto;gap:3cqw;align-items:center;padding:2.6cqw}
+.np .art{width:16cqw}
+.np b{font:6.4cqw/1 Bangers,sans-serif;display:block}
+.np span{font-size:3.7cqw;font-weight:600}
+.prog{grid-column:1/-1;height:1.6cqw;background:#ddd;border:.4cqw solid var(--ink)}
+.prog i{display:block;height:100%;width:8%;background:var(--pink)}
+.go .prog i{animation:pr 30s linear infinite}
+@keyframes pr{to{width:100%}}
+
+.road{height:36%!important}
+.road::after{content:"";position:absolute;left:0;right:0;top:66%;height:1.4cqw;background:repeating-linear-gradient(90deg,#f7f03c 0 10cqw,transparent 10cqw 20cqw) 0 0/20cqw 100%;animation:dash .6s linear infinite}
+.road::before{top:33%!important}
+.go .road::after{animation-duration:.18s}
+.far{bottom:44%!important}.near{bottom:36%!important}
+.car.me{bottom:18%!important}.car.rival{bottom:18%}
+.chase .car{width:30cqw}.chase .car.rival{width:28cqw}
+.play .car{transition:bottom .15s ease-out,left .3s ease-out}
+.play .car.rival{animation:wob .3s ease-in-out infinite alternate}
+.play .vroom,.play .chhead{display:none}
+.obl{position:absolute;inset:0;pointer-events:none}
+.ob{position:absolute;display:grid;place-items:center;transform:translateY(-10%)}
+.ob.note{width:11cqw;height:11cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ff9ed1 40%,#ff3ea5);box-shadow:0 0 4cqw #ff3ea5;font:7cqw/1 Outfit,sans-serif;font-weight:800;color:#140a26}
+.ob.block{width:24cqw;height:10cqw;border-radius:1.6cqw;background:repeating-linear-gradient(135deg,#ff2d55 0 3cqw,#fff 3cqw 6cqw);border:.5cqw solid #140a26;font:4.4cqw/1 "Bebas Neue",sans-serif;color:#140a26}
+.ob.block span{background:#fff;padding:.4cqw 1.2cqw;border-radius:1cqw}
+.ob.boost{width:24cqw;height:9cqw;border-radius:99px;background:linear-gradient(90deg,#2ee6f0,#8dff6a);box-shadow:0 0 5cqw #2ee6f0;font:4.4cqw/1 "Bebas Neue",sans-serif;color:#0d0433}
+.ob.hit{opacity:0;transform:scale(1.6);transition:.25s}
+.hud{position:absolute;top:13cqw;left:5cqw;right:5cqw;display:none;flex-direction:column;gap:2cqw;padding:2.4cqw 3cqw;border-radius:4cqw;background:rgba(13,4,51,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3)}
+.play .hud{display:flex}
+.hrow{display:flex;justify-content:space-between;font:7cqw/1 "Bebas Neue",sans-serif}
+.gapw{display:grid;grid-template-columns:auto 1fr auto;gap:2cqw;align-items:center;font:3.8cqw/1 "Bebas Neue",sans-serif}
+.gapw i{height:3cqw;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.gapw b{display:block;height:100%;width:50%;border-radius:99px;background:linear-gradient(90deg,#f7f03c,#ff8a3d,#ff3ea5);transition:width .2s}
+.ctl{position:absolute;right:3cqw;bottom:40%;display:none;flex-direction:column;gap:2cqw;z-index:3}
+.play .ctl{display:flex}
+.ctl button{width:13cqw;height:13cqw;min-width:44px;min-height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(13,4,51,.55);backdrop-filter:blur(8px);color:#fff;font:6cqw/1 Outfit,sans-serif;cursor:pointer}
+.ctl button:active{background:#ff3ea5}
+.chfx{position:absolute;left:30cqw;top:40%;font:13cqw/1 Bangers,sans-serif;color:#f7f03c;-webkit-text-stroke:.6cqw #140a26;paint-order:stroke fill;text-shadow:1cqw 1cqw 0 #140a26;opacity:0;pointer-events:none;z-index:4}
+.chfx.show{animation:fx .8s cubic-bezier(.2,1.6,.4,1)}
+.scene.shake{animation:shk .35s}
+@keyframes shk{20%{transform:translate(-2cqw,1cqw)}40%{transform:translate(2cqw,-1cqw)}60%{transform:translate(-1cqw,0)}80%{transform:translate(1cqw,1cqw)}}
+.chres{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;padding:0 8cqw;text-align:center;background:radial-gradient(circle,rgba(13,4,51,.7),rgba(13,4,51,.9))}
+.chres[hidden]{display:none}
+.chres .k{font:18cqw/.9 Bangers,sans-serif;background:linear-gradient(180deg,#fff6a8,#f7f03c 45%,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1cqw 2cqw rgba(0,0,0,.6))}
+.chres p{margin:0;font-size:4.4cqw;font-weight:600;line-height:1.35}
+</style>
+<section class="pg chase" data-id="chase">
+  <div class="scene">
+    <div class="sun"></div>
+    <div class="skyrow far" id="skyFar"></div>
+    <div class="skyrow near" id="skyNear"></div>
+    <div class="road"></div>
+    <svg class="car rival" viewBox="0 0 120 46" aria-hidden="true"><path d="M4 32 10 21 34 17 48 7 80 7 96 17 114 21 116 33Z" fill="#f7f03c" stroke="#140a26" stroke-width="3"/><path d="M50 10 78 10 90 18 42 18Z" fill="#140a26"/><circle cx="28" cy="34" r="9" fill="#140a26"/><circle cx="94" cy="34" r="9" fill="#140a26"/><rect x="108" y="22" width="8" height="5" fill="#fff"/></svg>
+    <svg class="car me" viewBox="0 0 120 46" aria-hidden="true"><path d="M4 32 8 22 30 18 46 6 80 6 98 17 116 22 116 33Z" fill="#ff3ea5" stroke="#140a26" stroke-width="3"/><path d="M48 9 78 9 92 18 38 18Z" fill="#2ee6f0" stroke="#140a26" stroke-width="2"/><path d="M8 26 112 26" stroke="#fff" stroke-width="2"/><circle cx="28" cy="34" r="9" fill="#140a26" stroke="#2ee6f0" stroke-width="2"/><circle cx="94" cy="34" r="9" fill="#140a26" stroke="#2ee6f0" stroke-width="2"/><rect x="110" y="22" width="7" height="5" fill="#f7f03c"/></svg>
+    <div class="streaks"></div>
+    <div class="obl" id="obl"></div>
+    <div class="hud" id="hud"><div class="hrow"><span id="hNotes">♪ 0</span><span id="hTime">0:30</span></div><div class="gapw"><span>RIVAL</span><i><b id="hGap"></b></i><span>ESCAPE</span></div></div>
+    <div class="ctl int"><button id="upB" aria-label="Lane up">▲</button><button id="dnB" aria-label="Lane down">▼</button></div>
+    <span class="chfx" id="chFx">CRASH!</span>
+    <div class="chres int" id="chRes" hidden><div class="k" id="rT">ESCAPED!</div><p id="rP"></p><button class="btn" id="chAgain">RACE AGAIN</button></div>
+    <div class="chhead"><div class="cap rise" style="display:inline-block;max-width:100%;font-size:4.2cqw">THE CHASE: SCORED BY YOUR #1 SONG</div><p class="p rise" style="--d:.2s;margin-top:2cqw;text-shadow:.3cqw .3cqw 0 var(--ink)">The Paper Tigers are on your tail! Tap ▲▼ or swipe to switch lanes. Grab ♪ notes, dodge BUFFERING blocks and catch TEMPO SHIFT boosts.</p></div>
+    <div class="vroom pop" style="--d:.4s">VROOOM!</div>
+  </div>
+  <div class="panel np rise" style="--d:.3s">
+    <div id="npArt"></div>
+    <div><b>Overdrive</b><span>DJ Kaiju · 412 plays this year</span></div>
+    <button class="btn int" id="gas" aria-pressed="false">PLAY THE CHASE ▶</button>
+    <div class="prog"><i></i></div>
+  </div>
+</section>
+
+<!-- 14 SHOWDOWN (feature 12) -->
+<style>
+.bat{background:#f7f03c;color:var(--ink);gap:2.4cqw}
+.bat .lay{background:repeating-conic-gradient(from 0deg at 50% 40%,rgba(91,43,209,.25) 0 3deg,transparent 3deg 9deg)}
+.bat .h{font-size:9.5cqw}
+.fr{display:flex;gap:1.6cqw}
+.fr button{flex:1;font:4.6cqw/1.05 Bangers,sans-serif;background:#fff;border:.5cqw solid var(--ink);padding:1.4cqw;cursor:pointer;min-height:44px;color:var(--ink)}
+.fr button small{display:block;font:600 2.9cqw Rubik,sans-serif}
+.fr button[aria-pressed=true]{background:var(--vio);color:#fff}
+.hp{display:grid;grid-template-columns:1fr auto 1fr;gap:2cqw;align-items:center;font:5cqw Bangers,sans-serif}
+.hp .vs{font-size:9cqw;color:var(--pink);-webkit-text-stroke:.4cqw var(--ink);paint-order:stroke fill}
+.bar{height:4cqw;border:.5cqw solid var(--ink);background:#fff;margin-top:.8cqw;overflow:hidden}
+.bar i{display:block;height:100%;transition:width .5s}
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
+.moves button{font:5cqw/1 Bangers,sans-serif;background:var(--vio);color:#fff;border:.6cqw solid var(--ink);box-shadow:.8cqw .8cqw 0 var(--ink);padding:2cqw;text-align:left;cursor:pointer;min-height:44px}
+.moves button small{display:block;font:600 3.3cqw Rubik,sans-serif;margin-top:.6cqw}
+.moves button:disabled{opacity:.35;cursor:default;box-shadow:none}
+.boosts{display:flex;gap:1.6cqw}
+.boosts button{flex:1;font:4cqw/1.05 Bangers,sans-serif;background:var(--cyan);color:var(--ink);border:.5cqw solid var(--ink);padding:1.4cqw;cursor:pointer;min-height:44px}
+.boosts button small{display:block;font:600 2.9cqw Rubik,sans-serif}
+.boosts button:disabled{opacity:.35;cursor:default}
+.log{background:#fff;border:.6cqw solid var(--ink);padding:2cqw 2.6cqw;font-size:3.7cqw;font-weight:600;min-height:12cqw;line-height:1.25}
+.fx{position:absolute;right:6cqw;top:38%;font:16cqw/1 Bangers,sans-serif;color:var(--pink);-webkit-text-stroke:.7cqw var(--ink);paint-order:stroke fill;text-shadow:1.2cqw 1.2cqw 0 var(--ink);opacity:0;pointer-events:none;z-index:5}
+.fx.show{animation:fx .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fx{0%{opacity:0;transform:scale(.2) rotate(-20deg)}30%{opacity:1;transform:scale(1.1) rotate(-8deg)}80%{opacity:1}100%{opacity:0;transform:scale(1) rotate(-8deg)}}
+.res{text-align:center;display:flex;flex-direction:column;gap:2cqw;align-items:center}
+.res .k{font-size:13cqw;color:var(--pink);-webkit-text-stroke:.5cqw var(--ink);paint-order:stroke fill}
+
+.sd{display:flex;flex-direction:column;gap:3cqw}
+.vs2{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2cqw;text-align:center}
+.av{display:flex;flex-direction:column;align-items:center;gap:1.6cqw;font-size:3.5cqw;font-weight:600}
+.av i{font:normal 7cqw/1 "Bebas Neue",sans-serif;width:22cqw;height:22cqw;border-radius:50%;display:grid;place-items:center;border:.6cqw solid #fff;box-shadow:0 0 6cqw rgba(255,255,255,.35)}
+.av i.me{background:linear-gradient(135deg,#2ee6f0,#7b3ff2)}
+.av i.th{background:linear-gradient(135deg,#f7f03c,#ff3ea5);color:#140a26;font-size:10cqw}
+.swr{display:flex;align-items:center;gap:1cqw}
+.swr button{width:9cqw;height:9cqw;min-width:36px;min-height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:6cqw/1 Outfit,sans-serif;cursor:pointer}
+.vsx{font:13cqw/1 Bangers,sans-serif;background:linear-gradient(180deg,#f7f03c,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1cqw 2cqw rgba(13,4,51,.5))}
+.rounds{display:flex;flex-direction:column;gap:2cqw}
+.rd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2cqw;padding:2.4cqw 3cqw;border-radius:4cqw;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);transition:background .3s}
+.rd b{font:7cqw/1 "Bebas Neue",sans-serif;transition:transform .3s,color .3s}
+.rd b:last-child{text-align:right}
+.rd span{font:4cqw/1 "Bebas Neue",sans-serif;letter-spacing:.05em;opacity:.85;text-align:center}
+.rd.wl{background:linear-gradient(90deg,rgba(46,230,240,.5),rgba(255,255,255,.08))}
+.rd.wr{background:linear-gradient(270deg,rgba(255,62,165,.55),rgba(255,255,255,.08))}
+.rd.wl b:first-child,.rd.wr b:last-child{color:#f7f03c;transform:scale(1.2)}
+.bres{text-align:center;display:flex;flex-direction:column;gap:1cqw}
+.bres[hidden]{display:none}
+.bres .k{font:12cqw/1 Bangers,sans-serif!important;background:linear-gradient(90deg,#f7f03c,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bres p{margin:0;font-size:3.8cqw;font-weight:600;line-height:1.3}
+#fight{align-self:center;font-size:7cqw;padding:3cqw 10cqw}
+</style>
+<section class="pg bat ht" style="--hc:rgba(20,10,38,.12)" data-id="battle">
+  <div class="lay"></div>
+  <h2 class="h rise">Wrapped Showdown</h2>
+  <p class="p rise" style="--d:.1s">Challenge a friend. Your 2026 stats do the fighting.</p>
+  <div class="rise int sd" style="--d:.2s" id="battle">
+    <div class="vs2">
+      <div class="av"><i class="me">YOU</i><span>Night-Owl Explorer</span></div>
+      <div class="vsx">VS</div>
+      <div class="av"><div class="swr"><button data-s="-1" aria-label="Previous friend">‹</button><i class="th" id="fAv">M</i><button data-s="1" aria-label="Next friend">›</button></div><span id="fNm">Mia · Blend 87%</span></div>
+    </div>
+    <div class="rounds" id="rounds"></div>
+    <div class="bres" id="bres" hidden></div>
+    <button class="btn" id="fight">FIGHT!</button>
+  </div>
+  <div class="fx" id="fx">POW!</div>
+</section>
+
+<!-- 15 SUMMARY -->
+<style>
+.sum{background:linear-gradient(180deg,#2a0a6b,#140a26)}
+.sum .lay{background:repeating-conic-gradient(from 0deg at 50% 0%,rgba(176,138,224,.18) 0 2deg,transparent 2deg 8deg)}
+.sc{flex:1;background:var(--paper);color:var(--ink);border:.8cqw solid var(--ink);box-shadow:1.4cqw 1.4cqw 0 var(--pink);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(4,minmax(0,1fr));min-height:0}
+.sc>div{border:.35cqw solid var(--ink);padding:2.4cqw;display:flex;flex-direction:column;justify-content:center}
+.sc>div:first-child{grid-column:1/-1;background:var(--vio);color:#fff;text-align:center}
+.sc small{font-size:3.4cqw;font-weight:600}
+.sc b{font:6.4cqw/1 Bangers,sans-serif;letter-spacing:.02em}
+.sc .alt{background:var(--yel)}
+</style>
+<section class="pg sum" data-id="summary">
+  <div class="lay"></div>
+  <h2 class="h rise">Your 2026 cover</h2>
+  <div class="sc pop" style="--d:.2s">
+    <div><b style="font-size:9cqw">THE MIDNIGHT FREQUENCY</b><small>Hero · Tempo Shift · Issue #2026</small></div>
+    <div><small>Top artist</small><b>Neon Koi</b></div>
+    <div class="alt"><small>Top song</small><b>Overdrive</b></div>
+    <div class="alt"><small>Minutes</small><b>68,412</b></div>
+    <div><small>Listening age</small><b>27</b></div>
+    <div><small>Superpower</small><b>Tempo Shift</b></div>
+    <div class="alt"><small>Dance move</small><b>The Sprinkler</b></div>
+    <div class="alt"><small>Audio aura</small><b>Hype + Dreamy</b></div>
+    <div><small>Top genre</small><b>Synthwave</b></div>
+  </div>
+  <div class="rise int" style="--d:.5s;display:flex;gap:2.4cqw"><button class="btn" id="plB" style="flex:1.5">SAVE TOP SONGS 2026</button><button class="btn" id="copyB" style="flex:1;background:linear-gradient(90deg,#7b3ff2,#2ee6f0)">COPY</button></div>
+</section>
+
+<!-- TO BE CONTINUED -->
+<style>
+.tbc{background:linear-gradient(180deg,#05010f,#140a26 45%,#2a0a6b 80%,#5b2bd1);justify-content:center;align-items:center;text-align:center;gap:3.4cqw}
+.tbc .lay{background:radial-gradient(#fff 1px,transparent 1.5px) 0 0/8cqw 8cqw;opacity:.25}
+.tbc .city2{position:absolute;left:0;right:0;bottom:0;height:14%;z-index:0}
+.tbc .city2 svg{width:100%;height:100%;display:block}
+.tbc .beam2{position:absolute;left:50%;bottom:0;width:30cqw;height:120cqw;margin-left:-15cqw;transform-origin:50% 100%;clip-path:polygon(0 0,100% 0,54% 100%,46% 100%);background:linear-gradient(0deg,rgba(255,240,170,.45),rgba(255,240,170,.04) 85%);filter:blur(.5cqw);z-index:0;opacity:0;mix-blend-mode:screen}
+.on .beam2{animation:fadeb 3.4s ease-in-out .2s both}
+@keyframes fadeb{0%{opacity:0;transform:rotate(-20deg)}30%{opacity:1;transform:rotate(0)}70%{opacity:.9}100%{opacity:.15;transform:rotate(14deg)}}
+.tbc .big{font:15.5cqw/.85 Bangers,Impact,sans-serif;background:linear-gradient(180deg,#fff6a8,#f7f03c 45%,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;transform:rotate(-6deg) skewX(-8deg);filter:drop-shadow(0 .35cqw 0 #e0612a) drop-shadow(0 .35cqw 0 #b33572) drop-shadow(0 .35cqw 0 #6a1fd1) drop-shadow(0 2cqw 3cqw rgba(0,0,0,.6));margin:0}
+.nxi{position:relative;width:40cqw;aspect-ratio:2/3;border:.6cqw solid #fff;box-shadow:.6cqw .6cqw 0 #ff3ea5,1.2cqw 1.2cqw 0 #7b3ff2,0 0 10cqw rgba(123,63,242,.6);background:radial-gradient(rgba(255,255,255,.12) 30%,transparent 33%) 0 0/2.4cqw 2.4cqw,linear-gradient(170deg,#2a0a6b,#0d0433);display:flex;flex-direction:column;justify-content:space-between;padding:3cqw;transform:rotate(3deg)}
+.nxi b{font:5.4cqw/1 "Bebas Neue",sans-serif;letter-spacing:.06em;text-align:left}
+.nxi .q{font:30cqw/1 Bangers,sans-serif;color:#fff;opacity:.9;text-shadow:0 0 6cqw #7b3ff2}
+.nxi small{font:600 3.3cqw Outfit,sans-serif;text-align:right;color:#ffd0ee}
+.cdn{display:flex;gap:2.4cqw;justify-content:center}
+.cdn div{min-width:16cqw;padding:2cqw 2.4cqw;border-radius:1.2cqw;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3)}
+.cdn b{display:block;font:9cqw/1 "Bebas Neue",sans-serif}
+.cdn span{font-size:3.2cqw;font-weight:600;opacity:.85}
+</style>
+<section class="pg tbc" data-id="tbc">
+  <div class="lay"></div>
+  <div class="beam2"></div>
+  <div class="city2" id="tbcCity" aria-hidden="true"></div>
+  <p class="narr rise" style="--d:.3s;align-self:stretch;text-align:left">The searchlight dims. The city goes quiet. But somewhere out there, a new track is already loading…</p>
+  <p class="big pop" style="--d:1.1s">TO BE<br>CONTINUED…</p>
+  <div class="nxi pop" style="--d:1.6s"><b>ISSUE #2027</b><span class="q">?</span><small>On sale Jan 1, 12:00 AM</small></div>
+  <div class="cdn rise" style="--d:2s" aria-label="Countdown to January 1, 2027"><div><b id="cdD">0</b><span>days</span></div><div><b id="cdH">0</b><span>hours</span></div><div><b id="cdM">0</b><span>min</span></div></div>
+  <button class="btn int rise" style="--d:2.3s" id="remB">REMIND ME AT MIDNIGHT</button>
+</section>
+
+<!-- 16 DESIGNER NOTES -->
+<style>
+.notes{background:var(--paper);color:var(--ink);overflow-y:auto;gap:2.6cqw}
+.notes .h{color:var(--lav);font-size:10cqw}
+.notes p,.notes li{font-size:3.9cqw;line-height:1.4;margin:0;font-weight:400}
+.notes h3{font:6cqw/1 Bangers,sans-serif;margin:1cqw 0 0;color:var(--vio)}
+.notes ol{margin:0;padding-left:5cqw;display:grid;gap:.8cqw}
+.notes b{font-weight:800}
+.notes .demo{opacity:.7}
+</style>
+<section class="pg notes" data-id="notes">
+  <h2 class="h">Designer's notes</h2>
+  <p><b>Concept:</b> Wrapped as a comic issue. Each stat is a page you turn, so the year reads like your own origin story, with a hero arc, a villain era and a final form.</p>
+  <h3>Goals</h3>
+  <p>Make Wrapped more personal than a stat list, give people more to screenshot and share, and turn a one-week moment into a reason to come back in January.</p>
+  <h3>The 13 features</h3>
+  <ol>
+    <li><b>Top 5 artists</b>: #1 gets a hero card</li>
+    <li><b>Top 5 albums</b>: laid out as comic panels</li>
+    <li><b>Top songs</b>: ranked strip with play counts</li>
+    <li><b>Minutes</b>: count-up inside a starburst</li>
+    <li><b>Listening age</b>: era-based, with a reaction bubble</li>
+    <li><b>Time machine</b>: tap through decades of your listening</li>
+    <li><b>Dance move</b>: animated at your average BPM</li>
+    <li><b>Hero or villain</b>: tap-to-reveal from mood and time of day</li>
+    <li><b>Comic story</b>: six panels charting how your taste changed</li>
+    <li><b>Car chase</b>: a scene scored by your #1 song</li>
+    <li><b>Showdown</b>: one-tap battle against a friend, decided by your real stats</li>
+    <li><b>Superpower</b>: drawn from energy, tempo and mood</li>
+    <li><b>First song of the year</b>: a countdown to your origin track</li>
+  </ol>
+  <p><b>Classic Wrapped moments, kept:</b> top genres, a thank-you message from your #1 artist, Audio Aura with a listening personality, a shareable summary card and your Top Songs playlist.</p>
+  <h3>Why Showdown drives usage</h3>
+  <p>Wrapped Party compares a group in one moment. Showdown is one-on-one and takes one tap: pick a friend, hit Fight, and your real stats battle round by round. Points carry into a 2027 friend leaderboard, and starting Jams, refreshing Blends and sharing songs all raise your stats, so friends have a reason to keep listening together all year.</p>
+  <h3>Interaction</h3>
+  <p>Swipe or tap the right side to turn a page, tap the left side to go back. The progress bars keep Wrapped's story pacing. Interactive pages hold until you're done with them.</p>
+  <p><a href="#case" style="color:#7ff3ff;font-weight:800">Read the full case study below ↓</a></p>
+  <p class="demo">Concept and UX by Galilea Ortiz Esparza · Creative Computation, SMU · A personal concept project, not affiliated with Spotify. All listening data, artists and songs here are made up.</p>
+</section>
+</main>
+<button class="side" id="nextB" aria-label="Next page">›</button>
+<a class="cslink" href="#case">Case study ↓</a>
+</div>
+</header>
+
+<style>
+/* MODERN PASS: ombre fields, frosted glass, soft glow, rounded geometry; comic SFX kept in Bangers. */
+body{font-family:Outfit,system-ui,sans-serif;background:#0d0433}
+.bg{background:radial-gradient(circle at 18% 20%,rgba(255,62,165,.35),transparent 42%),radial-gradient(circle at 85% 80%,rgba(46,230,240,.28),transparent 45%),radial-gradient(circle at 70% 10%,rgba(247,240,60,.15),transparent 35%),linear-gradient(160deg,#0d0433,#2a0a6b 55%,#3b1590)}
+.book{border:0;border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 30px 90px rgba(0,0,0,.55),0 0 80px rgba(255,62,165,.25)}
+.side{border:0;background:linear-gradient(135deg,#ff3ea5,#7b3ff2);color:#fff;box-shadow:0 8px 24px rgba(255,62,165,.4);font-family:Outfit,sans-serif;font-weight:800}
+.bars i{box-shadow:none;background:rgba(255,255,255,.28)}
+.bars i.done{background:linear-gradient(90deg,#fff,#ffc2e8)}
+.meta{text-shadow:0 1px 6px rgba(13,4,51,.6)}
+.book small{font-family:Outfit,sans-serif}
+.book :is(.k,.meta,.row .rk,.row .tt b,.row .pl,.card b,.ap figcaption b,.track h3,.no1 h3,.poster .nm,.poster .hl,.poster .ln,.facts dt,.steps b,.meter,.dial button,.tmc b,.dec,.cp .mo,.np b,.fr button,.hp,.moves button,.boosts button,.sc b,.notes h3,.btn,.cap,.mins .num,.mins .lbl,.age .big,.yr,.back .hero,.res .k,.pow .burst b,.cov h1,.split,.hint){font-family:"Bebas Neue",Outfit,sans-serif;font-weight:400;letter-spacing:.01em}
+.book .h{font-family:"Bebas Neue",Outfit,sans-serif;font-size:12cqw;line-height:.95;letter-spacing:.005em;background:linear-gradient(95deg,#fff 10%,#ffd0ee 55%,#bdf7ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;text-shadow:none;filter:drop-shadow(0 .8cqw 2cqw rgba(13,4,51,.45))}
+.book .p{font-weight:400}
+.book .pg>.lay{opacity:.35}
+.book .songs .lay{display:none}
+
+/* glass, captions, buttons */
+.book .panel{border:1px solid rgba(255,255,255,.35);border-radius:4.5cqw;background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.07));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 3cqw 8cqw rgba(13,4,51,.35);color:#fff}
+.book .cap{border:0;border-radius:99px;background:linear-gradient(90deg,#f7f03c,#ffb347 50%,#ff8a3d);box-shadow:0 1.5cqw 5cqw rgba(255,138,61,.45);padding:1.6cqw 3.6cqw;font-size:4.8cqw}
+.book .bub{border:0;box-shadow:0 2cqw 6cqw rgba(13,4,51,.35);background:linear-gradient(135deg,#fff,#ffe9f6)}
+.book .bub::after{border-top-color:#ffeef8}
+.book .btn{border:0;border-radius:99px;color:#fff;background:linear-gradient(90deg,#ff3ea5,#ff8a3d);box-shadow:0 2cqw 6cqw rgba(255,62,165,.45);font-size:5.4cqw;padding:2.8cqw 5cqw}
+.book .btn:active{transform:scale(.96);box-shadow:0 1cqw 3cqw rgba(255,62,165,.45)}
+.book .art{border:1px solid rgba(255,255,255,.4);border-radius:2.8cqw;box-shadow:0 1.6cqw 4cqw rgba(13,4,51,.35)}
+.book .art b{-webkit-text-stroke:0;filter:drop-shadow(0 .8cqi 2cqi rgba(13,4,51,.45))}
+.book .bw{filter:drop-shadow(0 0 5cqw rgba(255,255,255,.35)) drop-shadow(0 3cqw 6cqw rgba(13,4,51,.45))}
+.book :is(.mins .num,.age .big,.back .hero,.res .k,.yr){-webkit-text-stroke:0;text-shadow:none;-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* page ombres */
+.book .cov{background:repeating-conic-gradient(from 2deg at 50% 45%,rgba(255,255,255,.10) 0 1.6deg,transparent 1.6deg 8deg),linear-gradient(165deg,#1b0657,#5b2bd1 45%,#c13ad6 75%,#ff3ea5)}
+.book .cov .burst{background:radial-gradient(circle at 40% 35%,#fff 0,#f0dcff 22%,#c9a6f0 48%,#8b5cf0 80%)}
+.book .cov h1{-webkit-text-stroke:0;background:linear-gradient(180deg,#fff 30%,#ffd0ee 70%,#ffc2e8);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 2cqw #fff) drop-shadow(0 1.4cqw 2cqw rgba(91,43,209,.7));font-size:21cqw}
+.book .first{background:linear-gradient(180deg,#0d0433,#2a0a6b 45%,#7b3ff2 75%,#ff3ea5)}
+.book .count span{-webkit-text-stroke:0;background:linear-gradient(180deg,#fff6a8,#f7f03c 40%,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 3cqw rgba(247,240,60,.6))}
+.book .mins{background:repeating-conic-gradient(from 2deg at 50% 50%,rgba(255,255,255,.14) 0 1.6deg,transparent 1.6deg 8deg),linear-gradient(160deg,#7b3ff2,#ff3ea5 45%,#ff8a3d 80%,#ffd23f)}
+.book .mins .burst{background:linear-gradient(135deg,#fffbd1,#ffe45c 40%,#ffb347)}
+.book .mins .num{background-image:linear-gradient(180deg,#ff3ea5,#7b3ff2)}
+.book .songs{background:linear-gradient(170deg,#3b1590,#7b3ff2 40%,#c26df0 70%,#ff9ed1)}
+.book .row.top{background:linear-gradient(90deg,rgba(255,62,165,.9),rgba(255,138,61,.9))}
+.book .row .rk{color:#fff}
+.book .arts{background:linear-gradient(180deg,#0d0433,#3c1a8f 45%,#1b7fb3 85%,#2ee6f0)}
+.book .no1 h3{color:#fff;-webkit-text-stroke:0}
+.book .albs{background:linear-gradient(160deg,#2a0a6b,#7b3ff2 35%,#ff3ea5 70%,#ff8a3d);color:#fff}
+.book .ap{border:1px solid rgba(255,255,255,.35);border-radius:4.5cqw;box-shadow:0 2cqw 6cqw rgba(13,4,51,.35);transform:none}
+.book .ap figcaption{border:0;border-radius:3cqw;background:rgba(13,4,51,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff}
+.book .age{background:linear-gradient(160deg,#3b1590,#9b2cf0 35%,#ff3ea5 70%,#ffd23f)}
+.book .age .lay{display:none}
+.book .age .big{background-image:linear-gradient(180deg,#fffbd1,#f7f03c 40%,#2ee6f0);filter:drop-shadow(0 2cqw 4cqw rgba(13,4,51,.45))}
+.book .tm{background:linear-gradient(180deg,#0d0433,#2a0a6b 40%,#155e8a 80%,#2ee6f0)}
+.book .dial button{border:1px solid rgba(255,255,255,.35);border-radius:99px;background:rgba(255,255,255,.1);backdrop-filter:blur(8px)}
+.book .dial button[aria-pressed=true]{border-color:transparent;background:linear-gradient(90deg,#2ee6f0,#8dff6a);color:#0d0433;box-shadow:0 0 5cqw rgba(46,230,240,.6)}
+.book .yr{background-image:linear-gradient(180deg,#fff,#bdf7ff 50%,#8dff6a);filter:drop-shadow(0 0 3cqw rgba(46,230,240,.7))}
+.book .tmc{border:1px solid rgba(255,255,255,.3);border-radius:4.5cqw;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05));backdrop-filter:blur(14px);box-shadow:0 3cqw 8cqw rgba(13,4,51,.35)}
+.book .tmc b{background:linear-gradient(90deg,#8dff6a,#2ee6f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.book .dec i{border:0;border-radius:99px;background:linear-gradient(90deg,#2ee6f0,#8dff6a)}
+.book .fest{background:linear-gradient(180deg,#3b1590,#c13ad6 30%,#ff3ea5 55%,#ff8a3d 80%,#ffd23f)}
+.book .poster{border:1px solid rgba(255,255,255,.25);border-radius:5cqw;background:linear-gradient(180deg,#140a26,#2a0a6b 70%,#5b2bd1);box-shadow:0 0 8cqw rgba(255,62,165,.45),0 3cqw 8cqw rgba(13,4,51,.5)}
+.book .poster .hl{background:linear-gradient(90deg,#ff3ea5,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;font-size:13cqw}
+.book .poster .nm{background:linear-gradient(90deg,#f7f03c,#8dff6a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;font-size:14cqw}
+.book .dance{background:repeating-conic-gradient(from 0deg at 50% 60%,rgba(255,255,255,.12) 0 2deg,transparent 2deg 10deg),linear-gradient(170deg,#5b2bd1,#ff3ea5 40%,#ff8a3d 65%,#2ee6f0)}
+.book .dance .lay{display:none}
+.book .dancer{filter:drop-shadow(0 0 2.5cqw #fff) drop-shadow(0 0 6cqw #ff3ea5)}
+.book .steps div{border:1px solid rgba(255,255,255,.35);border-radius:3.6cqw;background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.08));backdrop-filter:blur(10px);color:#fff}
+.book .steps b{color:#fff}
+.book .pow{background:repeating-conic-gradient(from 2deg at 50% 30%,rgba(255,255,255,.08) 0 1.6deg,transparent 1.6deg 8deg),linear-gradient(165deg,#0d0433,#5b2bd1 45%,#2b8fd6 80%,#2ee6f0)}
+.book .pow .burst{background:linear-gradient(135deg,#d4fbff,#2ee6f0 45%,#8b5cf0)}
+.book .pow .burst b{-webkit-text-stroke:0;text-shadow:0 0 3cqw rgba(255,255,255,.8),0 1cqw 3cqw rgba(91,43,209,.6)}
+.book .meter i{border:0;border-radius:99px;background:rgba(255,255,255,.2)}
+.book .meter i span{border-radius:99px;background:linear-gradient(90deg,#ff3ea5,#ff8a3d,#f7f03c)}
+.book .align{background:linear-gradient(155deg,#2ee6f0,#4a8ff5 30%,#7b3ff2 55%,#ff3ea5)}
+.book .face{border:1px solid rgba(255,255,255,.45);border-radius:6cqw;box-shadow:0 4cqw 10cqw rgba(13,4,51,.45)}
+.book .front{background:linear-gradient(160deg,#fff6a8,#ffd23f 35%,#ff8a3d 70%,#ff3ea5)}
+.book .front .q{-webkit-text-stroke:0;text-shadow:0 0 4cqw rgba(255,255,255,.8)}
+.book .back{background:linear-gradient(165deg,#fff,#f3e8ff 55%,#d9fbff)}
+.book .back .hero{background-image:linear-gradient(90deg,#2ee6f0,#7b3ff2)}
+.book .split{border:0;border-radius:99px;overflow:hidden}
+.book .split span:first-child{background:linear-gradient(90deg,#2ee6f0,#4a8ff5)}
+.book .split span:last-child{background:linear-gradient(90deg,#c13ad6,#ff3ea5)}
+.book .story{background:linear-gradient(170deg,#1b0657,#5b2bd1 45%,#c26df0 75%,#ff9ed1)}
+.book .cp{border:1px solid rgba(255,255,255,.4);border-radius:4cqw;box-shadow:0 2cqw 6cqw rgba(13,4,51,.35)}
+.book .cp .mo{border:0;border-radius:99px;background:rgba(255,255,255,.85);padding:1cqw 2cqw}
+.book .cp .sfx{-webkit-text-stroke:0;text-shadow:0 0 2cqw rgba(255,255,255,.7),0 .8cqw 2cqw rgba(13,4,51,.5)}
+.book .cp p{border:0;border-radius:2.4cqw;background:rgba(255,255,255,.82);backdrop-filter:blur(8px)}
+.book .cp.dark p{background:rgba(13,4,51,.6)}
+.book .chase{background:linear-gradient(180deg,#1b0657,#5b2bd1 25%,#ff3ea5 50%,#ff8a3d 66%)}
+.book .sun{background:repeating-linear-gradient(180deg,transparent 0 3cqw,rgba(255,62,165,.0) 3cqw 3cqw),linear-gradient(180deg,#fff6a8,#ffd23f 45%,#ff3ea5)}
+.book .road{background:linear-gradient(180deg,#2a0a6b,#0d0433)}
+.book .vroom{-webkit-text-stroke:0;background:linear-gradient(180deg,#fff6a8,#f7f03c 45%,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 1cqw 2cqw rgba(13,4,51,.6))}
+.book .np{margin:0 4cqw 5cqw;background:linear-gradient(135deg,rgba(13,4,51,.55),rgba(13,4,51,.3))}
+.book .prog{border:0;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.book .prog i{background:linear-gradient(90deg,#ff3ea5,#f7f03c)}
+.book .bat{background:linear-gradient(170deg,#1b0657,#5b2bd1 40%,#c13ad6 70%,#ff3ea5);color:#fff}
+.book .bat .lay{display:none}
+.book .fr button{border:1px solid rgba(255,255,255,.35);border-radius:3cqw;background:rgba(255,255,255,.12);color:#fff;backdrop-filter:blur(8px)}
+.book .fr button[aria-pressed=true]{border-color:transparent;background:linear-gradient(135deg,#f7f03c,#ff8a3d);color:#0d0433}
+.book .hp .vs{-webkit-text-stroke:0;background:linear-gradient(180deg,#f7f03c,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.book .bar{border:0;border-radius:99px;background:rgba(255,255,255,.2)}
+.book .bar i{border-radius:99px}
+.book .moves button{border:1px solid rgba(255,255,255,.3);border-radius:3.6cqw;background:linear-gradient(135deg,#7b3ff2,#ff3ea5);box-shadow:0 2cqw 5cqw rgba(13,4,51,.35)}
+.book .moves button:disabled{box-shadow:none}
+.book .boosts button{border:1px solid rgba(255,255,255,.35);border-radius:3cqw;background:linear-gradient(135deg,rgba(46,230,240,.9),rgba(141,255,106,.85));color:#0d0433}
+.book .log{border:1px solid rgba(255,255,255,.3);border-radius:3.6cqw;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);color:#fff}
+.book .res .k{background-image:linear-gradient(90deg,#f7f03c,#ff8a3d)}
+.book .fx{-webkit-text-stroke:0;background:linear-gradient(180deg,#fff6a8,#f7f03c 40%,#ff3ea5);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 1cqw 2cqw rgba(13,4,51,.6))}
+.book .sum{background:linear-gradient(180deg,#0d0433,#2a0a6b 40%,#7b3ff2 80%,#ff3ea5)}
+.book .sc{border:1px solid rgba(255,255,255,.35);border-radius:5cqw;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05));backdrop-filter:blur(14px);box-shadow:0 0 8cqw rgba(255,62,165,.35),0 4cqw 10cqw rgba(13,4,51,.5);color:#fff}
+.book .sc>div{border:0;border-right:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15)}
+.book .sc>div:first-child{background:linear-gradient(90deg,#7b3ff2,#ff3ea5 60%,#ff8a3d)}
+.book .sc .alt{background:rgba(247,240,60,.14)}
+.book .notes{background:linear-gradient(180deg,#0d0433,#2a0a6b 50%,#3b1590);color:#fff}
+.book .notes h3{background:linear-gradient(90deg,#ffc2e8,#bdf7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+
+
+<style>
+/* CASE STUDY */
+.cs{position:relative;z-index:1;background:linear-gradient(180deg,rgba(13,4,51,0),#0d0433 120px,#140a26);font-family:Outfit,system-ui,sans-serif;color:#efe9ff;padding:clamp(40px,7vw,96px) max(5vw,18px) 80px}
+.cs>*{max-width:1000px;margin-inline:auto}
+.cs h2{font:clamp(40px,6vw,64px)/.95 "Bebas Neue",sans-serif;letter-spacing:.01em;margin:0 0 14px;background:linear-gradient(95deg,#fff,#ffd0ee 55%,#bdf7ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #c13ad6) drop-shadow(0 3px 0 #3b1590)}
+.cs h3{font:28px/1.05 "Bebas Neue",sans-serif;letter-spacing:.02em;margin:0 0 8px;color:#f7f03c}
+.cs p,.cs li{font-size:17px;line-height:1.6;max-width:68ch}
+.cs .kick{display:inline-block;font:15px/1 "Bebas Neue",sans-serif;letter-spacing:.14em;color:#0d0433;background:linear-gradient(90deg,#f7f03c,#ff8a3d);padding:7px 12px;transform:skewX(-12deg);margin-bottom:14px}
+.cs section{padding:56px 0;border-top:1px solid rgba(255,255,255,.12)}
+.cs .lead{font-size:clamp(19px,2.2vw,23px);line-height:1.5;color:#fff}
+.cs .meta2{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:15px;color:#cfc4f5}
+.cs .meta2 b{display:block;font:20px/1.1 "Bebas Neue",sans-serif;letter-spacing:.04em;color:#fff}
+.cs .quote{border-left:6px solid #ff3ea5;padding:6px 0 6px 20px;font-style:italic;font-size:clamp(19px,2.2vw,22px);color:#fff;margin:22px 0}
+.cs .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:22px}
+.cs .card{display:block;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:20px 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 0 rgba(0,0,0,.25)}
+.cs .card p{margin:0;font-size:16px}
+.collage{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:110px;gap:12px;margin-top:26px}
+.collage>*{position:relative;border:4px solid #fff;box-shadow:6px 6px 0 #0d0433,0 14px 30px rgba(0,0,0,.4);overflow:hidden;transform:rotate(var(--r,0deg))}
+.collage .ref{display:flex;flex-direction:column;justify-content:flex-end;padding:12px;font-size:14px;font-weight:600;line-height:1.3}
+.collage .ref b{font:22px/1 "Bebas Neue",sans-serif;letter-spacing:.03em;display:block}
+.collage .tape{position:absolute;top:-6px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(255,246,194,.7);transform:rotate(-4deg);z-index:2;border:0!important;box-shadow:none!important}
+.c1{grid-column:1/3;grid-row:1/6}.c1 img{width:100%;height:100%;object-fit:cover;display:block}
+.c2{grid-column:3/5;grid-row:span 2;background:repeating-conic-gradient(from 0deg at 50% 50%,#fff 0 2deg,#ff3ea5 2deg 8deg);display:grid;place-items:center}
+.c2 span{font:64px/1 Bangers,sans-serif;color:#f7f03c;-webkit-text-stroke:3px #0d0433;paint-order:stroke fill;transform:rotate(-8deg);text-shadow:5px 5px 0 #0d0433}
+.c3{grid-column:5/7;grid-row:span 3;background:#0d0433}
+.c3 svg{width:100%;height:100%;display:block}
+.c4{grid-column:3/4;grid-row:span 2;background:linear-gradient(0deg,#0d0433 0 36%,transparent 58%),radial-gradient(#0d0433 30%,transparent 33%) 0 0/12px 12px,#b08ae0}
+.c5{grid-column:4/5;grid-row:span 2;background:linear-gradient(180deg,#2ee6f0,#7b3ff2 55%,#ff3ea5)}
+.c6{grid-column:5/7;grid-row:span 1;display:grid;grid-template-columns:repeat(6,1fr);border-width:4px}
+.c6 i{display:block}
+.c7{grid-column:3/7;grid-row:5/6;background:#fff6fb;color:#0d0433;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:14px 20px}
+.c7 .a{font:46px/1 Bangers,sans-serif;color:#ff3ea5}.c7 .b{font:34px/1 "Bebas Neue",sans-serif}.c7 .c{font:600 15px Outfit,sans-serif}
+.cap2{font-size:14px;color:#cfc4f5;margin-top:14px}
+@media(max-width:720px){.collage{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:90px}.c1{grid-column:1/2;grid-row:span 4}.c2{grid-column:2/3}.c7{grid-column:2/3;grid-row:span 2;flex-direction:column;align-items:flex-start}.c3{grid-column:1/3;grid-row:span 3}.c4,.c5{grid-column:auto}.c6{grid-column:1/3}}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin-top:22px}
+.act{border-radius:8px;padding:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.act b{font:22px/1 "Bebas Neue",sans-serif;letter-spacing:.03em;color:var(--c)}
+.act ol{margin:10px 0 0;padding-left:20px}
+.act li{font-size:15px;line-height:1.45}
+.decs2{display:grid;gap:16px;margin-top:22px}
+.cs .decs2 .card{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:start}
+.decs2 .card h3{margin:0}
+@media(max-width:620px){.cs .decs2 .card{grid-template-columns:1fr}}
+.iter{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.iter li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;background:rgba(255,255,255,.05);border-radius:8px;padding:12px 16px;font-size:16px;max-width:none}
+.iter li span:nth-child(2){font:22px/1 Bangers,sans-serif;color:#ff3ea5}
+.iter li span:first-child{color:#cfc4f5}
+@media(max-width:620px){.iter li{grid-template-columns:1fr}.iter li span:nth-child(2){display:none}}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:22px}
+.kpi .card b{display:block;font:30px/1 "Bebas Neue",sans-serif;color:#fff;margin-bottom:6px}
+.kpi .main{background:linear-gradient(135deg,rgba(255,62,165,.35),rgba(123,63,242,.25));border-color:rgba(255,124,196,.5)}
+.cs footer{padding-top:40px;font-size:14px;color:#b9addf}
+.cs a{color:#7ff3ff}
+.home{position:absolute;top:14px;left:16px;z-index:20;font:600 14px Outfit,sans-serif;color:#fff;text-decoration:none;background:rgba(13,4,51,.6);border:1px solid rgba(255,255,255,.3);padding:8px 12px;border-radius:99px}
+@media(max-width:560px){.home{display:none}}
+.cslink{position:absolute;left:50%;bottom:-46px;translate:-50% 0;font:18px/1 "Bebas Neue",sans-serif;letter-spacing:.08em;color:#fff;text-decoration:none;background:rgba(13,4,51,.6);border:1px solid rgba(255,255,255,.3);padding:8px 14px;white-space:nowrap}
+.wrap{margin-bottom:40px}
+@media(max-width:560px){.home{position:absolute;top:14px;left:16px;z-index:20;font:600 14px Outfit,sans-serif;color:#fff;text-decoration:none;background:rgba(13,4,51,.6);border:1px solid rgba(255,255,255,.3);padding:8px 12px;border-radius:99px}
+@media(max-width:560px){.home{display:none}}
+.cslink{display:none}.wrap{margin-bottom:0}}
+</style>
+<article class="cs" id="case">
+  <div>
+    <span class="kick">CASE STUDY</span>
+    <h2>Wrapped: The Comic Edition</h2>
+    <p class="lead">What if your year in music read like your own comic book? This concept turns Spotify Wrapped into an issue you swipe through page by page, complete with an origin story, a trusty sidekick, a villain era and a cliffhanger that brings you back in January.</p>
+    <div class="meta2"><div><b>Galilea Ortiz Esparza</b>Concept, UX and visual design</div><div><b>Creative Computation B.S.</b>SMU Meadows, May 2028</div><div><b>Interactive prototype</b>20 swipeable pages</div></div>
+  </div>
+
+  <section>
+    <span class="kick">THE PROBLEM</span>
+    <h2>Loved every year, surprising less every year</h2>
+    <p>I love Spotify Wrapped. It's one of the most anticipated moments in music. But a lot of the features, even though people look forward to them, come back in a similar shape each year. Wrapped needs more uniqueness per year so it stays exciting.</p>
+    <p class="quote">Sometimes I want to know more about how people view me and my music, and how I view theirs.</p>
+    <p>Wrapped tells you what you listened to. I wanted it to also show who you are through your music, in a way you'd want to share and compare with the people around you.</p>
+    <div class="g2">
+      <div class="card"><h3>Who it's for</h3><p>Listeners who post their Wrapped every December, friend groups who compare results, and people who aren't on Spotify yet but see everyone else joining in.</p></div>
+      <div class="card"><h3>The idea</h3><p>Each year of Wrapped becomes a new comic issue. Your stats become story beats: the first song is your origin, your top artist is your sidekick, your late-night listening is your villain era.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="kick">INSPIRATION</span>
+    <h2>I just love comic books</h2>
+    <p>The look started with my own Spotify Wrapped cover sketch: a speed-line burst in violet and lavender. From there I pulled in everything I love about comics, like halftone dots, onomatopoeia and panel layouts, and mixed it with neon city-pop art: pagodas, koi, ramen alleys and synthwave skies.</p>
+    <div class="collage" aria-label="Moodboard collage">
+      <figure class="c1" style="--r:-2deg;margin:0"><span class="tape"></span><img src="cover-sketch.jpg" alt="Galilea's original Spotify Wrapped cover sketch: a lavender comic burst on violet speed lines"></figure>
+      <div class="c2" style="--r:1.5deg"><span>POW!</span></div>
+      <div class="c3" style="--r:2deg"><span class="tape"></span><div id="csPagoda" style="height:100%"></div></div>
+      <div class="c4 ref" style="--r:-1deg"><b>HALFTONE</b>pop-art print texture</div>
+      <div class="c5 ref" style="--r:1deg"><b>OMBRE</b>neon dusk gradients</div>
+      <div class="c6" style="--r:-.5deg"><i style="background:#2a0a6b"></i><i style="background:#7b3ff2"></i><i style="background:#ff3ea5"></i><i style="background:#ff8a3d"></i><i style="background:#f7f03c"></i><i style="background:#2ee6f0"></i></div>
+      <div class="c7" style="--r:-1.5deg"><span class="a">BOOM!</span><span class="b">BEBAS NEUE</span><span class="c">Outfit for reading</span></div>
+    </div>
+    <p class="cap2">Moodboard. My cover sketch on the left; the rest are elements I drew from my reference board of neon city art, pop-art sound effects and comic panel pages.</p>
+  </section>
+
+  <section>
+    <span class="kick">STRUCTURE</span>
+    <h2>A year told in four acts</h2>
+    <p>Wrapped already moves like a story, one tap at a time. I mapped every stat to a beat in a classic comic arc, with narrator transitions ("Meanwhile…", "Plot twist…") to carry you between pages instead of jumping straight to the next number.</p>
+    <div class="acts">
+      <div class="act" style="--c:#f7f03c"><b>Act 1 · Origin</b><ol><li>Cover</li><li>First song of the year</li><li>Minutes</li></ol></div>
+      <div class="act" style="--c:#ff7cc4"><b>Act 2 · Allies</b><ol><li>Top songs</li><li>Top artists</li><li>Sidekick's message</li><li>Top albums</li><li>Top genres</li></ol></div>
+      <div class="act" style="--c:#7ff3ff"><b>Act 3 · Identity</b><ol><li>Listening age</li><li>Time machine</li><li>Audio aura</li><li>Dance move</li><li>Superpower</li><li>Hero or villain</li></ol></div>
+      <div class="act" style="--c:#8dff6a"><b>Act 4 · Showdown</b><ol><li>Your comic story</li><li>Car chase game</li><li>Wrapped Showdown</li><li>Summary cover</li><li>To be continued…</li></ol></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="kick">KEY DECISIONS</span>
+    <h2>Why it works the way it does</h2>
+    <div class="decs2">
+      <div class="card"><h3>Wrapped as self-marketing</h3><p>Wrapped has become something people post to say who they are. I think it can grow as a self-marketing tactic, so every page is designed to be screenshotted, posted and talked about.</p></div>
+      <div class="card"><h3>A dance move built to trend</h3><p>Adding a dance move appeals to social media the way a TikTok trend does. The Sprinkler comes with everything a trend needs: a name, a sound (your #1 song, sped up), a hashtag, a 15-second challenge and duets with friends.</p></div>
+      <div class="card"><h3>Showdown, kept simple</h3><p>Showdown builds on Wrapped Party because it's a staple for making Wrapped interactive. My first version had health bars, four moves and three boosts, and it was too much for one user. I cut it down to one choice and one tap: pick a friend, hit Fight, and your real stats battle it out.</p></div>
+      <div class="card"><h3>A cliffhanger ending</h3><p>Comic issues end with "to be continued", so this one does too. A live countdown to January 1 turns the end of Wrapped into a reason to open Spotify again for your first song of the new year.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="kick">ITERATION</span>
+    <h2>What changed while I designed it</h2>
+    <ul class="iter">
+      <li><span>The minutes reveal felt too fast</span><span>→</span><span>Added narrator transitions that set the pace, then used them across five pages</span></li>
+      <li><span>Every transition looked the same</span><span>→</span><span>Gave each one its own world: battlefield, portal, noir, glitch</span></li>
+      <li><span>Showdown was a lot for one user</span><span>→</span><span>Simplified to one tap, three rounds</span></li>
+      <li><span>The festival page didn't earn its spot</span><span>→</span><span>Cut it to keep the story tight</span></li>
+      <li><span>The cover title washed out</span><span>→</span><span>Rebuilt it as a high-contrast comic logo</span></li>
+      <li><span>Text was hard to read over effects</span><span>→</span><span>Faded halftones and moved sound effects off copy</span></li>
+      <li><span>The car chase was only something to watch</span><span>→</span><span>Turned it into a lane-dodging game scored by your #1 song</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="kick">MEASURING SUCCESS</span>
+    <h2>How I'd know it worked</h2>
+    <div class="kpi">
+      <div class="card main"><b>Wrapped opens</b><p>How many people open Spotify to check their Wrapped, and how far into the issue they swipe.</p></div>
+      <div class="card main"><b>New listeners</b><p>How many people join Spotify because they want in on the inside jokes, like the dance move and Showdown.</p></div>
+      <div class="card"><b>Supporting signals</b><p>#SprinklerWrapped posts and duets, Showdown rematches and invites, and how many people come back on January 1 from the "to be continued" ending.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="kick">WHY SPOTIFY</span>
+    <h2>Representing people through music</h2>
+    <p class="lead">I want to be part of Spotify to find out more about people and their connection with music, and to find new ways to represent people through what they listen to.</p>
+    <p><a href="#book">↑ Back to the comic</a> · <a href="index.html">See more of my work</a></p>
+    <footer>Concept and design by Galilea Ortiz Esparza · Creative Computation B.S., SMU · A personal concept project, not affiliated with Spotify. All listening data, artists and songs are fictional.</footer>
+  </section>
+</article>
+<style>
+/* each transition gets its own world */
+.book .mins .intro{background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.2) 0 .5deg,transparent .5deg 6deg),radial-gradient(circle at 50% 50%,#2b6fd6,#1b0657 55%,#0d0433)}
+.book .songs>.ov:not(.spot){background:repeating-linear-gradient(115deg,transparent 0 6cqw,rgba(255,255,255,.14) 6cqw 6.8cqw),radial-gradient(circle at 75% 25%,rgba(255,210,63,.8),transparent 35%),linear-gradient(150deg,#3a0820,#c4124f 45%,#ff6a3d 80%,#ffd23f);background-size:20cqw 20cqw,auto,auto}
+.on.songs>.ov:not(.spot){animation:ovk 3s cubic-bezier(.3,.7,.2,1) both,charge .6s linear infinite}
+@keyframes charge{to{background-position:20cqw 0,0 0,0 0}}
+.book .songs>.spot{background:repeating-conic-gradient(from 0deg at 50% 42%,rgba(255,226,122,.16) 0 2deg,transparent 2deg 9deg),radial-gradient(circle at 50% 42%,rgba(255,210,63,.8),#5a0d2f 55%,#1b0612 85%)}
+.book .arts>.ov:not(.spot){background:radial-gradient(rgba(13,4,51,.3) 34%,transparent 37%) 0 0/5cqw 5cqw,linear-gradient(165deg,#0a4f6b,#16a3c4 45%,#2ee6f0 75%,#8dff6a)}
+.book .arts>.spot{background:repeating-conic-gradient(from 0deg at 50% 42%,rgba(255,255,255,.1) 0 2deg,transparent 2deg 9deg),radial-gradient(circle at 50% 42%,rgba(46,230,240,.75),#0a2f5a 55%,#0d0433 85%)}
+.book .albs>.ov:not(.spot){background:radial-gradient(circle,transparent 15%,rgba(13,4,51,.9) 75%),repeating-conic-gradient(from 0deg at 50% 50%,#2a0a6b 0 9deg,#c13ad6 9deg 18deg)}
+.book .albs>.spot{background:repeating-linear-gradient(-22deg,rgba(255,226,122,.2) 0 3cqw,transparent 3cqw 7.5cqw),radial-gradient(circle at 25% 15%,rgba(255,62,165,.45),transparent 50%),linear-gradient(180deg,#0d0433,#140a26 70%,#2a0a6b)}
+.book .gen>.ov{background:repeating-radial-gradient(circle at 50% 50%,transparent 0 5cqw,rgba(46,230,240,.5) 5cqw 5.8cqw,transparent 5.8cqw 10cqw,rgba(255,62,165,.45) 10cqw 10.8cqw,transparent 10.8cqw 15cqw,rgba(141,255,106,.4) 15cqw 15.8cqw),radial-gradient(circle,#7b3ff2,#0d0433 72%)}
+.book .age>.ov{background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 .6cqw,transparent .6cqw 1.6cqw),linear-gradient(90deg,rgba(46,230,240,.35),transparent 30%,transparent 70%,rgba(255,62,165,.4)),linear-gradient(170deg,#1b0657,#6a1fd1 45%,#d6c21f)}
+.on.age>.ov{animation:ovk 3s cubic-bezier(.3,.7,.2,1) both,jit .18s steps(2) infinite}
+@keyframes jit{50%{background-position:0 .6cqw,1cqw 0,0 0}}
+</style>
+<style>
+/* 3D PASS: extruded lettering, slab covers, raised glass, tilt + float */
+.book .mw{filter:drop-shadow(0 .35cqw 0 #e0612a) drop-shadow(0 .35cqw 0 #b33572) drop-shadow(0 .35cqw 0 #6a1fd1) drop-shadow(0 .35cqw 0 #3b1590) drop-shadow(0 2cqw 3cqw rgba(13,4,51,.6))}
+.book .h{filter:drop-shadow(0 .3cqw 0 #ff7cc4) drop-shadow(0 .3cqw 0 #c13ad6) drop-shadow(0 .3cqw 0 #5b2bd1) drop-shadow(0 1.6cqw 2.5cqw rgba(13,4,51,.5))}
+.book .cov h1{filter:drop-shadow(0 0 2cqw #fff) drop-shadow(0 .5cqw 0 #e4c8ff) drop-shadow(0 .5cqw 0 #b08ae0) drop-shadow(0 .5cqw 0 #7b3ff2) drop-shadow(0 .5cqw 0 #3b1590) drop-shadow(0 2.5cqw 3cqw rgba(13,4,51,.6))}
+.book :is(.mins .num,.count span,.vroom,.vsx,.bres .k,.chres .k,.chfx,.fx,.res .k){filter:drop-shadow(0 .35cqw 0 #ff8a3d) drop-shadow(0 .35cqw 0 #c4124f) drop-shadow(0 .35cqw 0 #5b2bd1) drop-shadow(0 .35cqw 0 #2a0a6b) drop-shadow(0 2cqw 3cqw rgba(13,4,51,.55))}
+.book .mins .num{filter:drop-shadow(0 .35cqw 0 #ffd0ee) drop-shadow(0 .35cqw 0 #c13ad6) drop-shadow(0 .35cqw 0 #3b1590) drop-shadow(0 2cqw 3cqw rgba(13,4,51,.45))}
+.book .reel li{filter:drop-shadow(0 .4cqw 0 #c4a91f) drop-shadow(0 .4cqw 0 #1b8fa8) drop-shadow(0 .4cqw 0 #0d0433)}
+.book .art:not(.ap .art):not(.vid .art){box-shadow:.4cqw .4cqw 0 #ff7cc4,.8cqw .8cqw 0 #c13ad6,1.2cqw 1.2cqw 0 #5b2bd1,1.6cqw 1.6cqw 0 #2a0a6b,0 3cqw 6cqw rgba(13,4,51,.5)}
+.book .ap{box-shadow:.5cqw .5cqw 0 #ff7cc4,1cqw 1cqw 0 #c13ad6,1.5cqw 1.5cqw 0 #3b1590,0 3cqw 7cqw rgba(13,4,51,.5)}
+.book .panel,.book .tmc,.book .steps div,.book .ev div,.book .rd,.book .gr{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(13,4,51,.25),0 .9cqw 0 rgba(13,4,51,.3),0 3cqw 8cqw rgba(13,4,51,.35)}
+.book .btn{box-shadow:0 1.3cqw 0 #8f1658,0 3cqw 6cqw rgba(255,62,165,.45);transition:transform .1s,box-shadow .1s}
+.book .btn:active{transform:translateY(1.1cqw);box-shadow:0 .2cqw 0 #8f1658,0 1cqw 3cqw rgba(255,62,165,.4)}
+.book .cap{box-shadow:0 .8cqw 0 #c76a1c,0 2cqw 5cqw rgba(255,138,61,.4)}
+.book .mv div{box-shadow:0 0 0 .5cqw #140a26,0 1.2cqw 0 .5cqw #140a26}
+.cgrid{perspective:120cqw}
+.book .cp:nth-child(odd){transform:rotateY(9deg) rotateZ(-.6deg)}
+.book .cp:nth-child(even){transform:rotateY(-9deg) rotateZ(.6deg)}
+.book .reels{transform:perspective(90cqw) rotateX(14deg)}
+.book :is(.art,.ap,.sc,.vid,.reels,.panel,.cp,.splash,.rd,.gr){transition:transform .25s ease-out}
+@keyframes fl3{from{transform:perspective(80cqw) rotateY(-16deg) rotateX(7deg)}to{transform:perspective(80cqw) rotateY(16deg) rotateX(-5deg)}}
+@keyframes fl3s{from{transform:perspective(120cqw) rotateY(-6deg) rotateX(3deg)}to{transform:perspective(120cqw) rotateY(6deg) rotateX(-2deg)}}
+@keyframes sigf{from{transform:perspective(70cqw) rotateX(10deg) rotateY(-14deg)}to{transform:perspective(70cqw) rotateX(4deg) rotateY(14deg)}}
+.on>.spot .art{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both calc(var(--d) + .2s),fl3 3s ease-in-out calc(var(--d) + .9s) infinite alternate}
+.book .on .ap.top{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both var(--d),fl3s 4s ease-in-out calc(var(--d) + .7s) infinite alternate}
+.book .on .vid{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both var(--d),fl3 5s ease-in-out calc(var(--d) + .7s) infinite alternate}
+.book .on .sc{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both var(--d),fl3s 5s ease-in-out calc(var(--d) + .7s) infinite alternate}
+.book .on .sig{animation:flick .9s linear both 4.4s,glow 2.4s ease-in-out 5.3s infinite alternate,sigf 5s ease-in-out 5.3s infinite alternate}
+.book .on .track .art{animation:fl3 4s ease-in-out infinite alternate}
+</style>
+<style>
+/* EDGE PASS: grain, vignette, slanted cuts, glitch split, tighter corners */
+.pg::before{content:"";position:absolute;inset:-20px;z-index:39;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.16;mix-blend-mode:overlay;animation:grain .6s steps(3) infinite}
+@keyframes grain{33%{transform:translate(-8px,6px)}66%{transform:translate(6px,-5px)}}
+.book .pg{box-shadow:inset 0 0 22cqw rgba(0,0,0,.55),inset 0 0 0 .5cqw rgba(0,0,0,.35)}
+.book .h{transform:skewX(-6deg);transform-origin:left;filter:drop-shadow(-.45cqw 0 0 rgba(46,230,240,.75)) drop-shadow(.45cqw 0 0 rgba(255,62,165,.75)) drop-shadow(0 .3cqw 0 #c13ad6) drop-shadow(0 .3cqw 0 #3b1590) drop-shadow(0 1.6cqw 2.5cqw rgba(0,0,0,.55))}
+.book .mw{transform:rotate(-5deg) skewX(-8deg)}
+.book .cap{border-radius:0;transform:skewX(-12deg);letter-spacing:.06em}
+.book .btn{border-radius:0;transform:skewX(-12deg);letter-spacing:.05em}
+.book .btn:active{transform:skewX(-12deg) translateY(1.1cqw)}
+.book :is(.panel,.tmc,.ap,.cp,.gr,.rd,.ev div,.poster,.face,.sc,.vid,.splash,.reels,.hud,.log,.np,.dial button,.fr button,.boosts button,.moves button,.mv div){border-radius:1.2cqw}
+.book .art{border-radius:.8cqw}
+.book .narr{border-radius:0;border-left:1.4cqw solid #ff3ea5;font-style:italic}
+.book .meta{letter-spacing:.12em}
+.book .bars i{border-radius:0;transform:skewX(-20deg)}
+.book .demo{letter-spacing:.02em}
+.cov>.issue{position:absolute;top:12cqw;left:5cqw;z-index:3;display:grid;grid-template-columns:auto auto;gap:.6cqw 1.6cqw;align-items:end;background:#0d0433;border:.5cqw solid #fff;padding:1.6cqw 2cqw;box-shadow:.8cqw .8cqw 0 #ff3ea5;transform:rotate(-3deg)}
+.issue b{font:4cqw/1 "Bebas Neue",sans-serif;color:#ff7cc4}
+.issue span{font:7cqw/.9 "Bebas Neue",sans-serif}
+.issue i{grid-column:1/-1;height:5cqw;background:repeating-linear-gradient(90deg,#fff 0 .4cqw,transparent .4cqw .8cqw,#fff .8cqw 1.5cqw,transparent 1.5cqw 1.9cqw,#fff 1.9cqw 2.1cqw,transparent 2.1cqw 2.6cqw)}
+.cov>.stamp{position:absolute;right:5cqw;bottom:9cqw;z-index:3;font:5.4cqw/1 "Bebas Neue",sans-serif;letter-spacing:.06em;color:#ff3ea5;border:.6cqw solid #ff3ea5;padding:1.4cqw 2.4cqw;transform:rotate(9deg);background:rgba(13,4,51,.55);box-shadow:0 0 4cqw rgba(255,62,165,.5);mix-blend-mode:screen}
+.cov>.stamp small{display:block;font:600 2.9cqw Outfit,sans-serif;letter-spacing:.02em;color:#ffd0ee;text-align:center}
+</style>
+<style>
+/* COVER TITLE v2: comic logo */
+.book .cov .burst{background:radial-gradient(rgba(13,4,51,.3) 30%,transparent 33%) 0 0/2.4cqw 2.4cqw,radial-gradient(circle at 50% 45%,#ff9ed1,#ff3ea5 32%,#c13ad6 62%,#5b2bd1)}
+.book .cov h1.ct{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;filter:none;font-size:inherit;display:flex;flex-direction:column;align-items:center;gap:.6cqw;transform:rotate(-7deg)}
+.ct .t1{font:7cqw/1 "Bebas Neue",sans-serif;letter-spacing:.35em;padding:1cqw 2cqw 1cqw 3cqw;background:#0d0433;color:#fff;transform:skewX(-14deg);box-shadow:.8cqw .8cqw 0 #2ee6f0}
+.ct .t2{font:32cqw/.82 Bangers,Impact,sans-serif;letter-spacing:.02em;background:linear-gradient(180deg,#fffbd1 10%,#f7f03c 45%,#ff8a3d 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(.6cqw 0 0 #0d0433) drop-shadow(-.6cqw 0 0 #0d0433) drop-shadow(0 .6cqw 0 #0d0433) drop-shadow(0 -.6cqw 0 #0d0433) drop-shadow(.5cqw .5cqw 0 #ff3ea5) drop-shadow(.5cqw .5cqw 0 #7b3ff2) drop-shadow(.5cqw .5cqw 0 #0d0433) drop-shadow(0 2cqw 3cqw rgba(13,4,51,.5))}
+.ct .t3{font:17cqw/.85 Bangers,Impact,sans-serif;letter-spacing:.03em;color:#fff;-webkit-text-stroke:.8cqw #0d0433;paint-order:stroke fill;transform:skewX(-8deg);filter:drop-shadow(-.5cqw 0 0 rgba(46,230,240,.85)) drop-shadow(.5cqw .5cqw 0 #2ee6f0) drop-shadow(.5cqw .5cqw 0 #1b8fa8) drop-shadow(.5cqw .5cqw 0 #0d0433) drop-shadow(0 2cqw 3cqw rgba(13,4,51,.5))}
+</style>
+<script>
+{
+const R=document.documentElement;
+/* starburst shape */
+const pts=[];const n=20;
+for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2;const r=i%2?32+((i*37)%9):50;pts.push(`${(50+r*Math.cos(a)).toFixed(1)}% ${(50+r*Math.sin(a)).toFixed(1)}%`)}
+R.style.setProperty('--burst',`polygon(${pts.join(',')})`);
+
+/* covers */
+const COV={
+ ramen:{bg:'radial-gradient(circle at 50% 72%,#ffd23f 0 22%,transparent 23%),linear-gradient(170deg,#ff3ea5,#6a1fd1)',t:'ラーメン',c:'#fff'},
+ tokyo:{bg:'repeating-conic-gradient(from 0deg at 50% 50%,#ff8a3d 0 6deg,#ff3ea5 6deg 12deg)',t:'GO!',c:'#f7f03c'},
+ stat:{bg:'radial-gradient(rgba(20,10,38,.35) 30%,transparent 33%) 0 0/10% 10%,linear-gradient(135deg,#2ee6f0,#7b3ff2)',t:'BLOOM',c:'#fff'},
+ sun:{bg:'repeating-conic-gradient(from 0deg at 50% 100%,#f7f03c 0 8deg,#ff8a3d 8deg 16deg)',t:'SUN',c:'#5b2bd1'},
+ ink:{bg:'linear-gradient(135deg,#140a26 0 50%,#f7f03c 50%)',t:'ZAP!',c:'#ff3ea5'}
+};
+let pid=0;
+const pagodaSVG=()=>{const i='pg'+(pid++);return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs>
+<linearGradient id="${i}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0657"/><stop offset=".45" stop-color="#5b2bd1"/><stop offset=".78" stop-color="#ff3ea5"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient>
+<linearGradient id="${i}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c2"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff3ea5"/></linearGradient>
+<linearGradient id="${i}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0a6b"/><stop offset="1" stop-color="#0d0433"/></linearGradient>
+<filter id="${i}g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="200" height="200" fill="url(#${i}s)"/>
+<g fill="#fff" opacity=".8"><circle cx="20" cy="40" r=".9"/><circle cx="48" cy="18" r="1.1"/><circle cx="110" cy="14" r=".8"/><circle cx="160" cy="30" r="1"/><circle cx="30" cy="80" r=".7"/><circle cx="185" cy="95" r=".8"/></g>
+<g stroke-width="1.2" opacity=".5"><line x1="-10" y1="20" x2="120" y2="120" stroke="#2ee6f0"/><line x1="10" y1="-10" x2="150" y2="110" stroke="#ff9ed1"/></g>
+<circle cx="138" cy="70" r="32" fill="url(#${i}m)"/>
+<g fill="#ff3ea5" opacity=".75"><rect x="100" y="78" width="80" height="2.5"/><rect x="100" y="85" width="80" height="3.5"/><rect x="100" y="93" width="80" height="5"/></g>
+<path d="M0 150 52 112 70 122 106 84 142 124 162 114 200 140V200H0Z" fill="#3b1590"/>
+<path d="M96 94 106 84 117 96 111 93 105 98 100 93Z" fill="#ffc2e8"/>
+<rect y="158" width="200" height="42" fill="url(#${i}w)"/>
+<g stroke-width="1.4" opacity=".7"><line x1="20" y1="168" x2="70" y2="168" stroke="#2ee6f0"/><line x1="90" y1="174" x2="170" y2="174" stroke="#ff3ea5"/><line x1="40" y1="182" x2="110" y2="182" stroke="#ffd23f"/></g>
+<g filter="url(#${i}g)">
+<line x1="78" y1="26" x2="78" y2="48" stroke="#ffd23f" stroke-width="2"/><circle cx="78" cy="25" r="3" fill="#ffd23f"/>
+<g fill="#1b0b40" stroke="#ff3ea5" stroke-width="1.6" stroke-linejoin="round">
+<path d="M56 58Q66 56 70 48H86Q90 56 100 58V61H56Z"/><path d="M48 82Q60 80 66 71H90Q96 80 108 82V85H48Z"/><path d="M40 108Q54 106 62 97H94Q102 106 116 108V111H40Z"/><path d="M32 136Q48 134 58 125H98Q108 134 124 136V139H32Z"/></g>
+<g fill="#1b0b40" stroke="#2ee6f0" stroke-width="1.4"><rect x="68" y="61" width="20" height="10"/><rect x="64" y="85" width="28" height="12"/><rect x="60" y="111" width="36" height="14"/><rect x="56" y="139" width="44" height="18"/><rect x="46" y="157" width="64" height="5"/></g>
+<g fill="#ffd23f"><rect x="74" y="64" width="8" height="5"/><rect x="69" y="88" width="6" height="7"/><rect x="81" y="88" width="6" height="7"/><rect x="65" y="114" width="7" height="8"/><rect x="75" y="114" width="7" height="8"/><rect x="85" y="114" width="7" height="8"/></g>
+<g fill="#ff3ea5"><rect x="61" y="143" width="8" height="10"/><rect x="74" y="143" width="9" height="14"/><rect x="88" y="143" width="8" height="10"/></g>
+<rect x="170" y="14" width="20" height="56" rx="2" fill="#140a26" stroke="#ff3ea5" stroke-width="1.6"/>
+<text x="180" y="50" text-anchor="middle" font-size="16" fill="#ffc2e8">光</text></g>
+<path d="M200 150Q174 140 154 150Q144 155 130 152M168 144Q164 134 156 132" stroke="#2a0a6b" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g fill="#ffb3dc" filter="url(#${i}g)"><circle cx="156" cy="132" r="4"/><circle cx="150" cy="148" r="4.5"/><circle cx="132" cy="151" r="3.5"/><circle cx="178" cy="144" r="4"/><circle cx="192" cy="150" r="3.5"/><ellipse cx="120" cy="140" rx="2" ry="1.2"/><ellipse cx="140" cy="162" rx="2" ry="1.2"/><ellipse cx="112" cy="128" rx="1.6" ry="1"/></g>
+<text x="10" y="20" font-family="Outfit,sans-serif" font-weight="800" font-size="9" fill="#2ee6f0" letter-spacing="1.5">NEON KOI</text>
+<text x="10" y="194" font-family="Bebas Neue,Impact,sans-serif" font-size="24" fill="#fff" filter="url(#${i}g)">PAGODA LIGHTS</text></svg>`};
+const art=k=>k==='pagoda'?`<div class="art pa">${pagodaSVG()}</div>`:`<div class="art" style="background:${COV[k].bg}"><b style="color:${COV[k].c}">${COV[k].t}</b></div>`;
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('en-US');
+
+const SONGS=[{t:'Overdrive',a:'DJ Kaiju',p:412,c:'tokyo'},{t:'Halftone Heart',a:'Velvet Static',p:288,c:'stat'},{t:'Pagoda Lights',a:'Neon Koi',p:251,c:'pagoda'},{t:'Sunburst',a:'Mira Sol',p:199,c:'sun'},{t:'POW! POW!',a:'The Paper Tigers',p:176,c:'ink'}];
+$('songList').innerHTML=SONGS.map((s,i)=>`<div class="panel row${i?'':' top'} rise" style="--d:${6.4+i*.15}s"><span class="rk">${i+1}</span>${art(s.c)}<div class="tt"><b>${s.t}</b><span>${s.a}</span></div><span class="pl">${s.p} plays</span></div>`).join('')+'<p class="demo rise" style="--d:7.3s">Demo data · your #1 stays highlighted</p>';
+$('firstTrack').innerHTML=`${art('pagoda')}<div><h3>Pagoda Lights</h3><p>Neon Koi · Midnight Ramen</p></div>`;
+$('sigCover').innerHTML=pagodaSVG();
+$('npArt').innerHTML=art('tokyo');
+$('songSpot').innerHTML=art('tokyo');
+
+const ARTS=[{n:'Neon Koi',m:9840,c:'ramen'},{n:'Velvet Static',m:7215,c:'stat'},{n:'DJ Kaiju',m:6930,c:'tokyo'},{n:'Mira Sol',m:5102,c:'sun'},{n:'The Paper Tigers',m:4388,c:'ink'}];
+$('no1').innerHTML=`${art('ramen')}<div><div class="k" style="font-size:5cqw">#1 ARTIST</div><h3>Neon Koi</h3><p>9,840 minutes. You're in their top 1% of listeners worldwide.</p></div>`;
+$('artSpot').innerHTML=art('ramen');
+$('msgArt').innerHTML=art('ramen');
+$('artGrid').innerHTML=ARTS.slice(1).map((a,i)=>`<div class="panel card rise" style="--d:${6.7+i*.15}s">${art(a.c)}<div><b>#${i+2} ${a.n}</b><span>${fmt(a.m)} min</span></div></div>`).join('');
+
+const ALBS=[{t:'Midnight Ramen',a:'Neon Koi',c:'ramen',g:'Neon noir mystery'},{t:'Tokyo Overdrive',a:'DJ Kaiju',c:'tokyo',g:'High-speed heist'},{t:'Static Bloom',a:'Velvet Static',c:'stat',g:'Villain origin story'},{t:'Sunburst Club',a:'Mira Sol',c:'sun',g:'Summer team-up'},{t:'Ink & Thunder',a:'The Paper Tigers',c:'ink',g:'Rival showdown'}];
+$('albSpot').innerHTML=art('ramen');
+$('albGrid').innerHTML=ALBS.map((a,i)=>`<figure class="ap pop${i?'':' top'}" style="margin:0;--d:${6.6+i*.15}s">${art(a.c)}${i?'':'<span class="badge">YOUR STORYLINE</span>'}<figcaption><b>#${i+1} ${a.t.replace('&','&amp;')}</b>${a.a}<em>${a.g}</em></figcaption></figure>`).join('');
+
+const GEN=[{n:'Synthwave',w:'Neon Highway',p:24,g:'linear-gradient(90deg,#ff3ea5,#ff8a3d)'},{n:'City Pop',w:'Midnight Tokyo',p:18,g:'linear-gradient(90deg,#7b3ff2,#ff3ea5)'},{n:'Hyperpop',w:'Glitch Dimension',p:14,g:'linear-gradient(90deg,#2ee6f0,#8dff6a)'},{n:'Alt R&B',w:'Velvet Lounge',p:12,g:'linear-gradient(90deg,#c13ad6,#7b3ff2)'},{n:'Chillwave',w:'Pastel Shoreline',p:10,g:'linear-gradient(90deg,#4a8ff5,#2ee6f0)'}];
+$('genList').innerHTML=GEN.map((g,i)=>`<div class="gr rise" style="--d:${3.3+i*.2}s;--td:${3.5+i*.2}s;--w:${Math.round(g.p/24*100)}%;--g:${g.g}"><b><span>#${i+1} ${g.n.replace('&','&amp;')}</span><span>${g.p}%</span></b><span>World: ${g.w}</span></div>`).join('');
+/* time machine */
+const DEC=[{d:'80s',y:1984,p:14,t:'Neon Dreams',a:'Kazu Nami',n:'Synth city-pop for late-night drives.'},{d:'90s',y:1997,p:8,t:'Pager Love',a:'The Dial Tones',n:'You slipped into 90s R&B on rainy Sundays.'},{d:'00s',y:2009,p:18,t:'Glow Stick Summer',a:'Kid Comet',n:'On March 14 you spent three straight hours back in 2009.'},{d:'10s',y:2016,p:34,t:'Chillwave Forever',a:'Pastel Arcade',n:'Your home era. One in three songs you played came from here.'},{d:'20s',y:2026,p:26,t:'Overdrive',a:'DJ Kaiju',n:'Brand-new drops: you found 214 new artists this year.'}];
+$('dial').innerHTML=DEC.map((d,i)=>`<button data-i="${i}" aria-pressed="false">${d.d}</button>`).join('');
+$('decs').innerHTML=DEC.map(d=>`<span>${d.d}</span><i style="width:${d.p*2.6}%"></i><span>${d.p}%</span>`).join('');
+const warp=i=>{const d=DEC[i];$('dial').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const y=$('yr');y.textContent=d.y;y.classList.remove('glitch');void y.offsetWidth;y.classList.add('glitch');$('tmc').innerHTML=`<b>${d.p}% OF YOUR YEAR</b><p class="p" style="margin-top:1cqw">${d.n}</p><p class="p" style="margin-top:1cqw;opacity:.85">Most played: “${d.t}” by ${d.a}</p>`};
+$('dial').addEventListener('click',e=>{const b=e.target.closest('button');if(b)warp(+b.dataset.i)});
+warp(3);
+
+/* comic story */
+const ST=[{m:'JAN · ORIGIN',s:'CLICK!',p:'A quiet hero presses play on Pagoda Lights.',bg:'linear-gradient(160deg,#e4c8ff,#b08ae0 45%,#7b3ff2)'},{m:'MAR · TRAINING ARC',s:'WHOOSH',p:'Discovers Neon Koi. 40 hours of practice.',bg:'linear-gradient(160deg,#c9fbff,#2ee6f0 45%,#7b3ff2)'},{m:'JUN · SUMMER OF SUN',s:'SHINE!',p:'Mira Sol on every drive. Powers growing.',bg:'linear-gradient(160deg,#fff6a8,#ffd23f 40%,#ff8a3d)'},{m:'AUG · THE DARK TURN',s:'UH-OH',p:'2 AM. Velvet Static on repeat. Villain era.',bg:'linear-gradient(160deg,#3b1590,#1d0b3e 60%,#0d0433)',dark:1},{m:'OCT · THE RIVAL',s:'CLASH!',p:'The Paper Tigers come for your #1 spot.',bg:'linear-gradient(150deg,#ffd23f,#ff3ea5 50%,#3b1590)'},{m:'DEC · FINAL FORM',s:'BOOM!',p:'Overdrive hits 412 plays. Hero restored.',bg:'linear-gradient(160deg,#ffc2e8,#ff3ea5 45%,#7b3ff2)'}];
+$('cgrid').innerHTML=ST.map((s,i)=>`<div class="cp pop${s.dark?' dark':''}" style="--d:${.15+i*.18}s;background:${s.bg}"><span class="mo">${s.m}</span><span class="sfx">${s.s}</span><p>${s.p}</p></div>`).join('');
+
+/* skyline */
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const sky=(col,wc)=>{let x=0,s='';while(x<400){const w=12+rnd()*22,h=30+rnd()*65;s+=`<rect x="${x.toFixed(1)}" y="${(100-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${col}"/>`;for(let yy=100-h+5;yy<96;yy+=8)for(let xx=x+3;xx<x+w-4;xx+=6)if(rnd()>.55)s+=`<rect x="${xx.toFixed(1)}" y="${yy.toFixed(1)}" width="3" height="4" fill="${rnd()>.5?wc[0]:wc[1]}"/>`;x+=w+1.5}const one=`<svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`;return one+one};
+$('skyFar').innerHTML=sky('#5b2bd1',['#b08ae0','#ff9ed1']);
+$('skyNear').innerHTML=sky('#140a26',['#2ee6f0','#ff3ea5']);
+{const c=sky('#0d0433',['#5b2bd1','#ffd23f']);$('firstCity').innerHTML=c.slice(0,c.length/2)}
+
+/* audio: synthesized stand-in beat for the #1 song */
+let ac=null,timer=null,step=0,nextT=0,noise=null,master=null;
+const hz=m=>440*2**((m-69)/12);
+const BASS=[45,41,48,43],ARP=[69,72,76,79,76,72,69,64];
+function tone(type,f,t,len,vol,lp){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);let node=o;if(lp){const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;o.connect(fl);node=fl}node.connect(g);g.connect(master);o.start(t);o.stop(t+len+.02)}
+function nz(t,len,vol,type,f){const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;fl.type=type;fl.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(fl);fl.connect(g);g.connect(master);s.start(t);s.stop(t+len+.02)}
+function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(master);o.start(t);o.stop(t+.32)}
+function play(s,t){const b=s%16,bar=(s>>4)%4;if(b%4===0)kick(t);if(b%2===1)nz(t,.05,.18,'highpass',7000);if(b===4||b===12)nz(t,.16,.35,'bandpass',1800);if(b%2===0)tone('sawtooth',hz(BASS[bar]-12+(b%4?12:0)),t,.13,.22,600);tone('square',hz(ARP[s%8]+(bar===3?2:0)),t,.09,.05,2600)}
+function sched(){while(nextT<ac.currentTime+.12){play(step,nextT);nextT+=60/128/4;step++}}
+const chase=document.querySelector('.chase'),gas=$('gas');
+function stopCar(){if(timer){clearInterval(timer);timer=null}if(master)master.gain.value=0;chase.classList.remove('go');gas.textContent='PLAY THE CHASE ▶';gas.setAttribute('aria-pressed','false')}
+function startCar(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;master=ac.createGain();master.connect(ac.destination)}ac.resume();master.gain.value=.5;step=0;nextT=ac.currentTime+.05;timer=setInterval(sched,25)}catch(e){}chase.classList.add('go');gas.textContent='BAIL OUT ■';gas.setAttribute('aria-pressed','true')}
+const scene=chase.querySelector('.scene'),obl=$('obl'),meCar=chase.querySelector('.car.me'),rvCar=chase.querySelector('.car.rival');
+const LB=[30,18,6];let G=null,raf=0;
+const chFx=(w,c)=>{const f=$('chFx');f.textContent=w;f.style.color=c||'#f7f03c';f.classList.remove('show');void f.offsetWidth;f.classList.add('show')};
+function lane(d){if(!G||!G.on)return;G.lane=Math.max(0,Math.min(2,G.lane+d));meCar.style.setProperty('bottom',LB[G.lane]+'%','important')}
+function gHalt(){if(G)G.on=false;cancelAnimationFrame(raf);chase.classList.remove('play');scene.classList.remove('int');obl.innerHTML='';meCar.style.removeProperty('bottom');rvCar.style.removeProperty('bottom');rvCar.style.left=''}
+function gStart(){gHalt();G={on:true,lane:1,rl:1,rt:0,objs:[],gap:50,notes:0,t:0,last:performance.now(),sp:.6,boost:0};$('chRes').hidden=true;chase.classList.add('play');scene.classList.add('int');lane(0);startCar();raf=requestAnimationFrame(tick)}
+function gEnd(win){const n=G.notes;stopCar();gHalt();const r=$('chRes');r.hidden=false;
+ $('rT').textContent=win?'ESCAPED!':'CAUGHT!';
+ $('rP').textContent=win?`You outran The Paper Tigers with ${n} notes collected. Overdrive stays your #1, and you earned +${n*5} Showdown points.`:`The Paper Tigers caught up after you grabbed ${n} notes. Dodge the BUFFERING blocks and chase those TEMPO SHIFT boosts.`}
+function spawn(){const r=Math.random(),type=r<.55?'note':r<.88?'block':'boost',l=Math.floor(Math.random()*3);const el=document.createElement('div');el.className='ob '+type;
+ el.innerHTML=type==='note'?'♪':type==='block'?'<span>BUFFERING…</span>':'TEMPO SHIFT';const w=type==='note'?11:24;
+ el.style.bottom=(LB[l]+2)+'%';el.style.left='105cqw';obl.appendChild(el);G.objs.push({el,x:105,w,lane:l,type,done:false})}
+function tick(now){if(!G||!G.on)return;const dt=Math.min(.05,(now-G.last)/1000);G.last=now;G.t+=dt;G.boost-=dt;G.sp-=dt;
+ const v=(G.boost>0?80:48)+G.t*.9;
+ if(G.sp<=0){spawn();G.sp=60/128*(Math.random()<.35?1:2)}
+ for(const o of G.objs){o.x-=v*dt;o.el.style.left=o.x+'cqw';
+  if(!o.done&&o.lane===G.lane&&o.x<74&&o.x+o.w>50){o.done=true;o.el.classList.add('hit');
+   if(o.type==='note'){G.notes++;G.gap+=4}
+   else if(o.type==='block'){G.gap-=18;scene.classList.remove('shake');void scene.offsetWidth;scene.classList.add('shake');chFx('CRASH!','#ff3ea5')}
+   else{G.gap+=10;G.boost=3;chFx('VROOOM!','#7ff3ff')}}}
+ G.objs=G.objs.filter(o=>{if(o.x<-30){o.el.remove();return false}return true});
+ G.gap=Math.min(100,G.gap-(G.boost>0?-1:3)*dt);
+ G.rt-=dt;if(G.rt<=0){G.rl+=Math.sign(G.lane-G.rl);G.rt=.7;rvCar.style.bottom=LB[G.rl]+'%'}
+ rvCar.style.left=(44-G.gap*.5)+'cqw';
+ $('hNotes').textContent='♪ '+G.notes;const left=Math.max(0,30-G.t);$('hTime').textContent='0:'+String(Math.ceil(left)).padStart(2,'0');$('hGap').style.width=Math.max(0,G.gap)+'%';
+ if(G.gap<=0)return gEnd(false);if(G.t>=30||G.gap>=100)return gEnd(true);
+ raf=requestAnimationFrame(tick)}
+gas.addEventListener('click',()=>{if(G&&G.on){stopCar();gHalt()}else gStart()});
+$('chAgain').addEventListener('click',gStart);
+$('upB').addEventListener('click',()=>lane(-1));$('dnB').addEventListener('click',()=>lane(1));
+let cy=null;scene.addEventListener('pointerdown',e=>{if(G&&G.on&&!e.target.closest('button'))cy=e.clientY});
+scene.addEventListener('pointerup',e=>{if(cy===null)return;const dy=e.clientY-cy;cy=null;if(Math.abs(dy)>20)lane(dy<0?-1:1);else{const r=scene.getBoundingClientRect();lane(e.clientY<r.top+r.height*.6?-1:1)}});
+window.addEventListener('keydown',e=>{if(G&&G.on&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();lane(e.key==='ArrowUp'?-1:1)}});
+
+/* hero reveal */
+$('flipBtn').addEventListener('click',()=>document.querySelector('.align').classList.toggle('rev'));
+
+/* showdown */
+const ME={minutes:68412,disc:214,loyal:412};
+const FR=[{n:'Mia',tag:'Blend 87%',minutes:61200,disc:288,loyal:190},{n:'Jordan',tag:'Blend 72%',minutes:74900,disc:120,loyal:520},{n:'Dee',tag:'Blend 64%',minutes:40100,disc:330,loyal:260}];
+const RD=[{k:'minutes',l:'MINUTES'},{k:'disc',l:'NEW ARTISTS'},{k:'loyal',l:'#1 SONG PLAYS'}];
+let fi=0,bt=[];
+const fx=w=>{const f=$('fx');f.textContent=w;f.classList.remove('show');void f.offsetWidth;f.classList.add('show')};
+function bReset(i){fi=(i+FR.length)%FR.length;bt.forEach(clearTimeout);bt=[];const f=FR[fi];$('fAv').textContent=f.n[0];$('fNm').textContent=`${f.n} · ${f.tag}`;
+ $('rounds').innerHTML=RD.map(r=>`<div class="rd"><b>?</b><span>${r.l}</span><b>?</b></div>`).join('');$('bres').hidden=true;$('fight').textContent='FIGHT!';$('fight').disabled=false}
+function fight(){const f=FR[fi],rows=[...$('rounds').children];let me=0,th=0;$('fight').disabled=true;$('bres').hidden=true;
+ rows.forEach(r=>{r.className='rd';r.children[0].textContent='?';r.children[2].textContent='?'});
+ RD.forEach((r,i)=>bt.push(setTimeout(()=>{const a=ME[r.k],b=f[r.k],row=rows[i];row.children[0].textContent=fmt(a);row.children[2].textContent=fmt(b);
+  if(a>=b){me++;row.classList.add('wl');fx('POW!')}else{th++;row.classList.add('wr');fx('OOF!')}},400+i*1000)));
+ bt.push(setTimeout(()=>{const win=me>th,pts=win?150:60;const r=$('bres');r.hidden=false;
+  r.innerHTML=`<div class="k">${win?'YOU WIN':f.n.toUpperCase()+' WINS'} ${Math.max(me,th)}–${Math.min(me,th)}</div><p>+${pts} Showdown points toward your 2027 friend leaderboard. Jams, Blends and shared songs power up your stats all year.</p>`;
+  $('fight').textContent='REMATCH';$('fight').disabled=false;fx(win?'BOOM!':'NEXT TIME!')},3500))}
+$('battle').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s)bReset(fi+ +b.dataset.s);else if(b.id==='fight')fight()});
+bReset(0);
+
+/* copy summary */
+$('copyB').addEventListener('click',async()=>{const t='My 2026 Wrapped (comic edition): THE MIDNIGHT FREQUENCY. Top artist Neon Koi, top song Overdrive, 68,412 minutes, listening age 27, superpower Tempo Shift.';try{await navigator.clipboard.writeText(t);$('copyB').textContent='COPIED!'}catch(e){$('copyB').textContent='COPY NOT ALLOWED HERE'}setTimeout(()=>$('copyB').textContent='COPY',1800)});
+
+$('plB').addEventListener('click',e=>{const b=e.currentTarget;const on=b.dataset.on!=='1';b.dataset.on=on?'1':'0';b.textContent=on?'SAVED ✓':'SAVE TOP SONGS 2026'});
+const splash=$('splash'),chalB=$('chalB'),dz=document.querySelector('.dz');let chalT=null;
+function chalStop(msg){clearTimeout(chalT);chalT=null;dz.classList.remove('rec');splash.classList.remove('go3');chalB.textContent='START THE CHALLENGE';if(msg)$('chalT').textContent=msg}
+chalB.addEventListener('click',()=>{if(chalT){chalStop('Take cancelled. Ready when you are.');return}
+ splash.classList.remove('go3');void splash.offsetWidth;splash.classList.add('go3');chalB.textContent='STOP';$('chalT').textContent='Get in position: hand behind your head…';
+ chalT=setTimeout(()=>{dz.classList.add('rec');$('chalT').textContent='Recording 15 seconds. Tick on every beat!';chalT=setTimeout(()=>chalStop('Posted with #SprinklerWrapped! Mia, Jordan and Dee can duet it for +25 points each.'),15000)},2400)});
+/* teaser */
+{const c=sky('#05010f',['#3b1590','#ffd23f']);$('tbcCity').innerHTML=c.slice(0,c.length/2)}
+const tick2=()=>{const now=new Date(),t=new Date(now.getFullYear()+1,0,1),ms=Math.max(0,t-now);$('cdD').textContent=Math.floor(ms/864e5);$('cdH').textContent=Math.floor(ms/36e5)%24;$('cdM').textContent=Math.floor(ms/6e4)%60};tick2();setInterval(tick2,30000);
+$('remB').addEventListener('click',e=>{const b=e.currentTarget;const on=b.dataset.on!=='1';b.dataset.on=on?'1':'0';b.textContent=on?'REMINDER SET ✓':'REMIND ME AT MIDNIGHT'});
+$('csPagoda').innerHTML=pagodaSVG();
+/* count-up */
+function countUp(el){const to=+el.dataset.to,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/2600);el.textContent=fmt(Math.round(to*(1-(1-k)**3)));if(k<1)requestAnimationFrame(f)};el.textContent='0';requestAnimationFrame(f)}
+
+/* page turning */
+const book=$('book'),pgs=[...book.querySelectorAll('.pg')],N=pgs.length;
+$('bars').innerHTML=pgs.map(()=>'<i></i>').join('');
+const bars=[...$('bars').children];
+let cur=0;
+function paint(){pgs.forEach((p,i)=>{p.classList.remove('past','cur','next','later','drag');p.style.transform='';p.style.visibility='';p.classList.add(i<cur?'past':i===cur?'cur':i===cur+1?'next':'later');p.classList.toggle('on',i===cur);p.setAttribute('aria-hidden',i!==cur)});bars.forEach((b,i)=>b.classList.toggle('done',i<=cur));$('pno').textContent=`PAGE ${cur+1}/${N}`}
+function enter(i){const id=pgs[i].dataset.id;if(id==='mins'){$('minNum').textContent='0';clearTimeout(window._mt);window._mt=setTimeout(()=>{if(pgs[cur].dataset.id==='mins')countUp($('minNum'))},3400)}}
+function go(n){if(n<0||n>=N||n===cur){paint();return}const prev=cur;cur=n;if(pgs[prev].dataset.id==='chase'){stopCar();gHalt()}if(pgs[prev].dataset.id==='dance'&&chalT)chalStop('');paint();enter(cur)}
+let sx=null,sy=0,dx=0,w=1,dragging=false;
+book.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input,.int,.notes'))return;sx=e.clientX;sy=e.clientY;dx=0;w=book.clientWidth;dragging=false});
+window.addEventListener('pointermove',e=>{if(sx===null)return;dx=e.clientX-sx;if(!dragging&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-sy))dragging=true;if(!dragging)return;const f=Math.max(-1,Math.min(1,dx/w));
+ if(f<0&&cur<N-1){const p=pgs[cur];p.classList.add('drag');p.style.transform=`rotateY(${f*115}deg)`}
+ else if(f>0&&cur>0){const p=pgs[cur-1];p.classList.add('drag');p.style.visibility='visible';p.style.transform=`rotateY(${-115+f*115}deg)`}});
+window.addEventListener('pointerup',e=>{if(sx===null)return;sx=null;
+ if(dragging){pgs.forEach(p=>p.classList.remove('drag'));const th=w*.18;if(dx<-th)go(cur+1);else if(dx>th)go(cur-1);else paint()}
+ else{const r=book.getBoundingClientRect();go(e.clientX-r.left<r.width*.3?cur-1:cur+1)}
+ dragging=false});
+window.addEventListener('pointercancel',()=>{if(sx!==null){sx=null;dragging=false;paint()}});
+/* notes page: taps outside scrolling still turn back */
+document.querySelector('.notes').addEventListener('click',e=>{const r=book.getBoundingClientRect();if(e.clientX-r.left<r.width*.3)go(cur-1)});
+$('prevB').addEventListener('click',()=>go(cur-1));
+$('nextB').addEventListener('click',()=>go(cur+1));
+window.addEventListener('keydown',e=>{if(window.scrollY>innerHeight*.5)return;if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
+paint();
+const TS='.art,.ap,.sc,.vid,.reels,.panel,.cp,.splash,.rd,.gr';let tEl=null;
+const tOff=()=>{if(tEl){tEl.style.transform='';tEl=null}};
+book.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||sx!==null)return;const el=e.target.closest(TS);if(tEl&&tEl!==el)tOff();if(!el||!pgs[cur].contains(el))return;tEl=el;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateX(${(-y*14).toFixed(1)}deg) rotateY(${(x*16).toFixed(1)}deg) translateZ(12px)`});
+book.addEventListener('pointerleave',tOff);
+}
+</script>
+</body>
+</html>
