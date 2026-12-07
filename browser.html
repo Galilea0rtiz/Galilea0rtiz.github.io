@@ -137,7 +137,7 @@ function renderStart(){
   <div class="grid">${SITES.map(s=>`<button class="tile" data-id="${s.id}" style="--g:${s.g}">
       <span class="art"><span class="k">${s.kind}</span><b>${s.short}</b></span>
       <span class="tx"><h2>${s.name}</h2><p>${s.desc}</p><span class="u">${pretty(s.url)}</span></span></button>`).join('')}
-    <a class="tile you" href="index.html#sites"><span class="art"><b>+</b></span>
+    <a class="tile you" href="index.html#request"><span class="art"><b>+</b></span>
       <span class="tx"><h2>Your site could be next</h2><p>I build websites for anyone: portfolios, creatives and small businesses.</p><span class="u" style="color:var(--red);font-weight:600">Request yours →</span></span></a>
   </div>
   <p class="foot">Built by Galilea Ortiz Esparza · <a href="index.html">Back to my portfolio</a></p>`;
