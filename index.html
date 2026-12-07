@@ -342,6 +342,17 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(26,18,32,.1)}
 .fmsg.err{color:#b00c2e}
 .done{text-align:center;padding:30px 10px}
 .done .sig{font-size:54px;line-height:1}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px;border:2px dashed #f2b8c5;border-radius:16px;background:#fffafb;color:var(--red);text-align:center;cursor:pointer;font-weight:500}
+.drop b{font-weight:600;color:var(--ink)}.drop u{color:var(--red)}
+.drop.over,.drop:focus-within{border-color:var(--red);background:var(--soft)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.flist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-weight:400}
+.flist li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;font-size:14px}
+.flist img,.flist .ext{width:36px;height:36px;border-radius:8px;object-fit:cover;flex:none;background:var(--soft);display:grid;place-items:center;font:700 10px Outfit,sans-serif;color:var(--red)}
+.flist .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flist small{color:var(--mute)}
+.flist button{border:0;background:none;font-size:18px;cursor:pointer;color:var(--mute);width:28px;height:28px;border-radius:50%}
+.flist button:hover{background:var(--soft);color:var(--red)}
 .hp{position:absolute;left:-9999px}
 @media(max-width:820px){.req{grid-template-columns:1fr}.fg{grid-template-columns:1fr}}
 </style>
@@ -355,56 +366,77 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(26,18,32,.1)}
   </div>
   <form id="reqform" novalidate>
     <div class="fg">
-      <label class="fl">Your name<input name="name" autocomplete="name" required></label>
-      <label class="fl">Email<input name="email" type="email" autocomplete="email" required></label>
+      <label class="fl">Your name<input name="fi-sender-fullName" autocomplete="name" required></label>
+      <label class="fl">Email<input name="fi-sender-email" type="email" autocomplete="email" required></label>
       <fieldset class="chips full"><legend>What's the site for?</legend>
-        <label><input type="radio" name="site_type" value="Portfolio / job search" required><span>Portfolio / job search</span></label>
-        <label><input type="radio" name="site_type" value="Creative work"><span>Creative work</span></label>
-        <label><input type="radio" name="site_type" value="Small business"><span>Small business</span></label>
-        <label><input type="radio" name="site_type" value="Event or club"><span>Event or club</span></label>
-        <label><input type="radio" name="site_type" value="Something else"><span>Something else</span></label>
+        <label><input type="radio" name="fi-radio-siteFor" value="Portfolio / job search" required><span>Portfolio / job search</span></label>
+        <label><input type="radio" name="fi-radio-siteFor" value="Creative work"><span>Creative work</span></label>
+        <label><input type="radio" name="fi-radio-siteFor" value="Small business"><span>Small business</span></label>
+        <label><input type="radio" name="fi-radio-siteFor" value="Event or club"><span>Event or club</span></label>
+        <label><input type="radio" name="fi-radio-siteFor" value="Something else"><span>Something else</span></label>
       </fieldset>
-      <label class="fl full">Tell me about you or your business<small>What you do, who the site is for, and what you want visitors to do.</small><textarea name="about" required></textarea></label>
+      <label class="fl full">Tell me about you or your business<small>What you do, who the site is for, and what you want visitors to do.</small><textarea name="fi-text-about" required></textarea></label>
       <fieldset class="chips full"><legend>What should it include? <small style="font-weight:400;color:var(--mute)">Pick any</small></legend>
-        <label><input type="checkbox" name="include" value="About me"><span>About me</span></label>
-        <label><input type="checkbox" name="include" value="Résumé / experience"><span>Résumé / experience</span></label>
-        <label><input type="checkbox" name="include" value="Projects / work gallery"><span>Projects / gallery</span></label>
-        <label><input type="checkbox" name="include" value="Services / pricing"><span>Services / pricing</span></label>
-        <label><input type="checkbox" name="include" value="Contact form"><span>Contact form</span></label>
-        <label><input type="checkbox" name="include" value="Social links"><span>Social links</span></label>
-        <label><input type="checkbox" name="include" value="Music / video"><span>Music / video</span></label>
+        <label><input type="checkbox" name="fi-checkbox-include[]" value="About me"><span>About me</span></label>
+        <label><input type="checkbox" name="fi-checkbox-include[]" value="Résumé / experience"><span>Résumé / experience</span></label>
+        <label><input type="checkbox" name="fi-checkbox-include[]" value="Projects / work gallery"><span>Projects / gallery</span></label>
+        <label><input type="checkbox" name="fi-checkbox-include[]" value="Services / pricing"><span>Services / pricing</span></label>
+        <label><input type="checkbox" name="fi-checkbox-include[]" value="Contact form"><span>Contact form</span></label>
+        <label><input type="checkbox" name="fi-checkbox-include[]" value="Social links"><span>Social links</span></label>
+        <label><input type="checkbox" name="fi-checkbox-include[]" value="Music / video"><span>Music / video</span></label>
       </fieldset>
-      <label class="fl">Colors or vibe you like<input name="style" placeholder="e.g. deep red, clean, editorial"></label>
-      <label class="fl">Sites you like<small>Optional</small><input name="inspo" placeholder="Paste a link or two"></label>
-      <label class="fl full">Links to your content<small>Résumé, LinkedIn, Instagram, photos, logo or a Drive folder</small><textarea name="links" style="min-height:70px"></textarea></label>
-      <label class="fl">When do you need it?<select name="timeline"><option value="">Choose one</option><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>No rush</option></select></label>
-      <label class="fl">How did you hear about me?<small>Optional</small><input name="referral"></label>
-      <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="fl">Colors or vibe you like<input name="fi-text-colorsVibe" placeholder="e.g. deep red, clean, editorial"></label>
+      <label class="fl">Sites you like<small>Optional</small><input name="fi-text-sitesTheyLike" placeholder="Paste a link or two"></label>
+      <label class="fl full">Links to your content<small>Résumé, LinkedIn, Instagram, photos, logo or a Drive folder</small><textarea name="fi-text-links" style="min-height:70px"></textarea></label>
+      <div class="fl full"><span>Upload files <small>Optional</small></span><small>Photos, a logo, your résumé or any documents. Images, PDF, Word, PowerPoint or Excel, up to 25 MB total.</small>
+        <label class="drop" id="drop"><input type="file" id="files" name="fi-file-uploads[]" multiple accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          <b>Drop files here or <u>browse</u></b></label>
+        <ul class="flist" id="flist"></ul></div>
+      <label class="fl">When do you need it?<select name="fi-select-timeline"><option value="">Choose one</option><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>No rush</option></select></label>
+      <label class="fl">How did you hear about me?<small>Optional</small><input name="fi-text-heardAbout"></label>
+      <input class="hp" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
     </div>
     <div class="btns" style="margin-top:22px"><button class="b p" type="submit">Send my request →</button></div>
     <p class="fmsg" id="fmsg" role="status" aria-live="polite"></p>
   </form>
 </div></div>
+<script src="https://forminit.com/sdk/v1/forminit.js" defer></script>
 <script>
-(()=>{const f=document.getElementById('reqform'),m=document.getElementById('fmsg');
+(()=>{
+const FORMINIT_ID=''; // paste your Forminit form ID here
+const f=document.getElementById('reqform'),m=document.getElementById('fmsg'),inp=document.getElementById('files'),list=document.getElementById('flist'),drop=document.getElementById('drop');
+const MAX=25*1024*1024;let picked=[];
+const size=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function render(){list.innerHTML='';picked.forEach((file,i)=>{const li=document.createElement('li');
+  const th=file.type.startsWith('image/')?Object.assign(document.createElement('img'),{src:URL.createObjectURL(file),alt:''}):Object.assign(document.createElement('span'),{className:'ext',textContent:(file.name.split('.').pop()||'file').slice(0,4).toUpperCase()});
+  const nm=document.createElement('span');nm.className='nm';nm.textContent=file.name;
+  const sz=document.createElement('small');sz.textContent=size(file.size);
+  const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Remove '+file.name);x.onclick=()=>{picked.splice(i,1);render()};
+  li.append(th,nm,sz,x);list.appendChild(li)});
+  const tot=picked.reduce((a,b)=>a+b.size,0);
+  if(tot>MAX){m.className='fmsg err';m.textContent='Your files add up to '+size(tot)+'. Please keep them under 25 MB total, or share a Google Drive link instead.'}else if(m.textContent.startsWith('Your files'))m.textContent='';}
+function add(files){for(const x of files){if(!picked.some(p=>p.name===x.name&&p.size===x.size))picked.push(x)}render();inp.value=''}
+inp.addEventListener('change',()=>add(inp.files));
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>add(e.dataTransfer.files));
 f.addEventListener('submit',async e=>{e.preventDefault();m.className='fmsg';
   if(!f.checkValidity()){const bad=f.querySelector(':invalid');m.className='fmsg err';m.textContent='Please fill in your name, email, what the site is for and a bit about you.';bad&&bad.focus();return}
-  if(f._honey.value)return;
-  const d=new FormData(f),inc=d.getAll('include').join(', ');
-  const body={name:d.get('name'),email:d.get('email'),'Site for':d.get('site_type'),'About':d.get('about'),'Include':inc||'Not sure yet','Colors / vibe':d.get('style'),'Sites they like':d.get('inspo'),'Links to content':d.get('links'),'Timeline':d.get('timeline'),'Heard about me':d.get('referral'),
-    _subject:'New website request: '+d.get('name')+' ('+d.get('site_type')+')',_replyto:d.get('email'),_template:'table',_captcha:'false'};
-  const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Sending…';
-  const summary=Object.entries(body).filter(([k,v])=>!k.startsWith('_')&&v).map(([k,v])=>k+': '+v).join('\n');
-  const mail='mailto:galy.ortiz.esp@gmail.com?subject='+encodeURIComponent(body._subject)+'&body='+encodeURIComponent(summary);
-  const fail=(why)=>{btn.disabled=false;btn.textContent='Send my request →';m.className='fmsg err';
-    m.innerHTML='That didn\'t send'+(why?' <small style="font-weight:400">('+why.replace(/[<>]/g,'')+')</small>':'')+'. <a href="'+mail+'">Send it by email instead</a>, your answers are already filled in.'};
-  let j={},r;
-  try{const fd=new FormData();Object.entries(body).forEach(([k,v])=>fd.append(k,v||''));r=await fetch('https://formsubmit.co/ajax/galy.ortiz.esp@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:fd});
-    j=await r.json().catch(()=>({}));}catch(_){return fail('network error')}
-  const msg=String(j.message||'');
-  if(/activat/i.test(msg)){btn.disabled=false;btn.textContent='Send my request →';m.className='fmsg';m.innerHTML='Almost there: this form is being set up and isn\'t accepting requests yet. <a href="'+mail+'">Send it by email instead</a>, your answers are already filled in.';console.warn('FormSubmit:',msg);return}
-  if(!r.ok||j.success===false||j.success==='false')return fail(msg||('error '+r.status));
-  f.innerHTML='<div class="done"><div class="sig">thank you!</div><h3>Your request is in.</h3><p class="sub">I\'ll email you at <b></b> within a couple of days to get started.</p></div>';f.querySelector('.done b').textContent=d.get('email');
+  if(f.website_url.value)return;
+  if(picked.reduce((a,b)=>a+b.size,0)>MAX){m.className='fmsg err';m.textContent='Your files are over 25 MB total. Remove some, or share a Google Drive link instead.';return}
+  const d=new FormData(f);d.delete('fi-file-uploads[]');picked.forEach(x=>d.append('fi-file-uploads[]',x,x.name));d.delete('website_url');
+  const lines=[['Name','fi-sender-fullName'],['Email','fi-sender-email'],['Site for','fi-radio-siteFor'],['About','fi-text-about'],['Colors / vibe','fi-text-colorsVibe'],['Sites they like','fi-text-sitesTheyLike'],['Links','fi-text-links'],['Timeline','fi-select-timeline'],['Heard about me','fi-text-heardAbout']].map(([l,k])=>d.get(k)?l+': '+d.get(k):'').filter(Boolean);
+  const inc=d.getAll('fi-checkbox-include[]');if(inc.length)lines.splice(4,0,'Include: '+inc.join(', '));
+  if(picked.length)lines.push('Files: '+picked.map(x=>x.name).join(', ')+' (attach them to this email)');
+  const mail='mailto:galy.ortiz.esp@gmail.com?subject='+encodeURIComponent('Website request: '+d.get('fi-sender-fullName'))+'&body='+encodeURIComponent(lines.join('\n'));
+  const btn=f.querySelector('button[type=submit]');
+  const fail=why=>{btn.disabled=false;btn.textContent='Send my request →';m.className='fmsg err';
+    m.innerHTML='That didn\'t send'+(why?' <small style="font-weight:400">('+String(why).replace(/[<>]/g,'')+')</small>':'')+'. <a href="'+mail+'">Send it by email instead</a>, your answers are already filled in'+(picked.length?' (just attach your files)':'')+'.'};
+  if(!FORMINIT_ID||!window.Forminit){m.className='fmsg';m.innerHTML='Almost there: online requests are being set up. <a href="'+mail+'">Send it by email instead</a>, your answers are already filled in'+(picked.length?' (just attach your files)':'')+'.';return}
+  btn.disabled=true;btn.textContent=picked.length?'Uploading…':'Sending…';
+  try{const {error}=await new Forminit().submit(FORMINIT_ID,d);if(error)return fail(error.message||'error');}catch(err){return fail(err&&err.message||'network error')}
+  f.innerHTML='<div class="done"><div class="sig">thank you!</div><h3>Your request is in.</h3><p class="sub">I\'ll email you at <b></b> within a couple of days to get started.</p></div>';f.querySelector('.done b').textContent=d.get('fi-sender-email');
 });})();
 </script>
 </section>
