@@ -366,13 +366,38 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(26,18,32,.1)}
 .fl .bad,.fl input.bad,.fl textarea.bad{border-color:#e0153c;box-shadow:0 0 0 4px #ffe1e7}
 fieldset.bad{outline:2px solid #e0153c;outline-offset:6px;border-radius:14px}
 fieldset.bad legend{color:#b00c2e}
+.prices{margin-top:clamp(40px,6vw,70px);scroll-margin-top:80px}
+.prices h3{font:800 clamp(26px,3vw,34px)/1.1 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.prices .sub{color:var(--mute);margin:0 0 22px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:8px;box-shadow:0 20px 50px -38px rgba(150,10,45,.5)}
+.pcard.hot{background:linear-gradient(150deg,#ff2d55,#c8102e 60%,#8a0f2a);color:#fff;border-color:transparent}
+.pcard .pk{font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#c8102e}
+.pcard.hot .pk{color:#ffd9e1}
+.pcard .pp{font:800 46px/1 Outfit,sans-serif;letter-spacing:-.03em}
+.pcard .pp small{font-size:18px;font-weight:600;letter-spacing:0}
+.pcard p{margin:0;font-size:15.5px;line-height:1.5;color:var(--mute)}
+.pcard.hot p{color:#ffe1e7}
+.pnote{margin:18px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:820px){.pgrid{grid-template-columns:1fr}}
 @media(max-width:820px){.req{grid-template-columns:1fr}.fg{grid-template-columns:1fr}}
 </style>
-<div class="in"><div class="req" id="request">
+<div class="in"><div class="prices" id="pricing">
+  <p class="eyebrow">Pricing</p>
+  <h3>Simple, student-friendly prices</h3>
+  <p class="sub">Pick what fits. Not sure? Choose "Not sure yet" in the form and we'll figure it out together.</p>
+  <div class="pgrid">
+    <div class="pcard"><span class="pk">Student site</span><span class="pp">$50</span><p>One custom site, one round of changes, and launch.</p></div>
+    <div class="pcard hot"><span class="pk">Student rush</span><span class="pp">$75</span><p>The same site, done within 1 week.</p></div>
+    <div class="pcard"><span class="pk">Small business</span><span class="pp"><small>from</small> $150</span><p>Your services, hours and contact info, built for your brand.</p></div>
+  </div>
+  <p class="pnote">Every site includes free hosting, your own link, and one round of changes. Extra changes after launch are $10 each.</p>
+</div>
+<div class="req" id="request">
   <div>
     <p class="eyebrow">Start your website</p>
     <h3>Tell me about your site</h3>
-    <p class="sub">Fill this out and it comes straight to me. The more you share, the faster I can send you a first version.</p>
+    <p class="sub">Fill this out and it comes straight to me. Prices start at $50, and the more you share, the faster I can send you a first version.</p>
     <p class="tip" style="margin-bottom:12px">Prefer email? Write to me at <a href="mailto:galy.ortiz.esp@gmail.com" style="color:inherit;font-weight:600">galy.ortiz.esp@gmail.com</a>.</p>
     <p class="tip">Have a résumé, logo or photos? Add links to them (Google Drive works great) so I can start building right away.</p>
   </div>
@@ -386,6 +411,12 @@ fieldset.bad legend{color:#b00c2e}
         <label><input type="radio" name="fi-radio-purpose" value="Small business"><span>Small business</span></label>
         <label><input type="radio" name="fi-radio-purpose" value="Event or club"><span>Event or club</span></label>
         <label><input type="radio" name="fi-radio-purpose" value="Something else"><span>Something else</span></label>
+      </fieldset>
+      <fieldset class="chips full"><legend>Which package? <small style="font-weight:400;color:var(--mute)"><a href="#pricing" style="color:inherit">See prices</a></small></legend>
+        <label><input type="radio" name="fi-radio-package" value="Student site ($50)"><span>Student · $50</span></label>
+        <label><input type="radio" name="fi-radio-package" value="Student rush ($75)"><span>Student rush · $75</span></label>
+        <label><input type="radio" name="fi-radio-package" value="Small business (from $150)"><span>Small business · from $150</span></label>
+        <label><input type="radio" name="fi-radio-package" value="Not sure yet"><span>Not sure yet</span></label>
       </fieldset>
       <label class="fl full">Tell me about you or your business<small>What you do, who the site is for, and what you want visitors to do.</small><textarea name="fi-text-about" required></textarea></label>
       <fieldset class="chips full"><legend>What should it include? <small style="font-weight:400;color:var(--mute)">Pick any</small></legend>
@@ -445,7 +476,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();m.className='fmsg';
   if(f.website_url.value)return;
   if(picked.reduce((a,b)=>a+b.size,0)>MAX){m.className='fmsg err';m.textContent='Your files are over 25 MB total. Remove some, or share a Google Drive link instead.';return}
   const d=new FormData(f);d.delete('fi-file-uploads[]');picked.forEach(x=>d.append('fi-file-uploads[]',x,x.name));d.delete('website_url');
-  const lines=[['Name','fi-sender-fullName'],['Email','fi-sender-email'],['Site for','fi-radio-purpose'],['About','fi-text-about'],['Colors / vibe','fi-text-style'],['Sites they like','fi-text-inspiration'],['Links','fi-text-links'],['Timeline','fi-select-timeline'],['Heard about me','fi-text-referral']].map(([l,k])=>d.get(k)?l+': '+d.get(k):'').filter(Boolean);
+  const lines=[['Name','fi-sender-fullName'],['Email','fi-sender-email'],['Site for','fi-radio-purpose'],['Package','fi-radio-package'],['About','fi-text-about'],['Colors / vibe','fi-text-style'],['Sites they like','fi-text-inspiration'],['Links','fi-text-links'],['Timeline','fi-select-timeline'],['Heard about me','fi-text-referral']].map(([l,k])=>d.get(k)?l+': '+d.get(k):'').filter(Boolean);
   const inc=d.getAll('fi-checkbox-sections[]');if(inc.length)lines.splice(4,0,'Include: '+inc.join(', '));
   if(picked.length)lines.push('Files: '+picked.map(x=>x.name).join(', ')+' (attach them to this email)');
   const mail='mailto:galy.ortiz.esp@gmail.com?subject='+encodeURIComponent('Website request: '+d.get('fi-sender-fullName'))+'&body='+encodeURIComponent(lines.join('\n'));
