@@ -49,7 +49,9 @@ nav .cta:hover{background:var(--red);color:#fff}
 @media(max-width:700px){nav ul li:not(:last-child){display:none}}
 </style>
 <nav><div class="in"><a class="logo sig" href="#top" aria-label="galilea, home">galilea</a>
-<ul><li><a href="#work">Work</a></li><li><a href="#sites">Websites</a></li><li><a href="browser.html">Browser</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a class="cta" href="#contact">Contact</a></li></ul></div></nav>
+<ul><li><a href="#work">Work</a></li><li><a href="#sites">Websites</a></li><li><a href="browser.html">Browser</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a class="navig" href="https://www.instagram.com/galilea.zip/" aria-label="Instagram @galilea.zip"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li><li><a class="cta" href="#contact">Contact</a></li></ul></div></nav>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<div class="tick" aria-hidden="true"><div class="tick-t"><span>UI/UX design</span><span>✦</span><span>Product development</span><span>✦</span><span>Websites for anyone</span><span>✦</span><span>Follow the builds @galilea.zip</span><span>✦</span><span>Spotify Wrapped concept</span><span>✦</span><span>Sales engineering</span><span>✦</span><span>UI/UX design</span><span>✦</span><span>Product development</span><span>✦</span><span>Websites for anyone</span><span>✦</span><span>Follow the builds @galilea.zip</span><span>✦</span><span>Spotify Wrapped concept</span><span>✦</span><span>Sales engineering</span><span>✦</span></div></div>
 
 <style>
 .hero{padding:clamp(36px,6vw,80px) 0 clamp(48px,6vw,80px);position:relative;overflow:hidden}
@@ -325,6 +327,11 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(26,18,32,.1)}
       <p>Built for an SMU Cox BBA Marketing student. A deep-red editorial design with a "Selected Work" folder, sections for results, content, presentations and experience, and a play-music button that sets the mood.</p>
       <a class="exl" href="https://galilea0rtiz.github.io/laurensmith.website/">Visit Lauren's live site ↗</a>
     </div>
+    <a class="igc" href="https://www.instagram.com/galilea.zip/">
+      <span class="igav"><span class="sig">g</span></span>
+      <span class="igtx"><b>@galilea.zip</b><small>See every new build first on Instagram: launches, before &amp; afters and behind the scenes.</small></span>
+      <span class="igbtn">Follow ↗</span>
+    </a>
   </div>
 </div>
 <style>
@@ -398,7 +405,7 @@ fieldset.bad legend{color:#b00c2e}
     <p class="eyebrow">Start your website</p>
     <h3>Tell me about your site</h3>
     <p class="sub">Fill this out and it comes straight to me. Prices start at $50, and the more you share, the faster I can send you a first version.</p>
-    <p class="tip" style="margin-bottom:12px">Prefer email? Write to me at <a href="mailto:galy.ortiz.esp@gmail.com" style="color:inherit;font-weight:600">galy.ortiz.esp@gmail.com</a>.</p>
+    <p class="tip" style="margin-bottom:12px">Prefer email? Write to me at <a href="mailto:galy.ortiz.esp@gmail.com" style="color:inherit;font-weight:600">galy.ortiz.esp@gmail.com</a>, or DM me on Instagram at <a href="https://www.instagram.com/galilea.zip/" style="color:inherit;font-weight:600">@galilea.zip</a>.</p>
     <p class="tip">Have a résumé, logo or photos? Add links to them (Google Drive works great) so I can start building right away.</p>
   </div>
   <form id="reqform" novalidate>
@@ -608,10 +615,10 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <span class="sig">let's talk</span>
   <h2>I'd love to build something people remember</h2>
   <p>I'm looking for internships and roles in UX design, product and sales engineering. Need a website of your own? Reach out too!</p>
-  <div class="btns"><a class="b w" href="mailto:gortizesparza@smu.edu">Email me</a><a class="b" href="https://www.linkedin.com/in/galilea-ortiz-1a26072b7">LinkedIn ↗</a></div>
+  <div class="btns"><a class="b w" href="mailto:gortizesparza@smu.edu">Email me</a><a class="b" href="https://www.linkedin.com/in/galilea-ortiz-1a26072b7">LinkedIn ↗</a><a class="b" href="https://www.instagram.com/galilea.zip/">Instagram ↗</a></div>
   <p class="mail">School: <a href="mailto:gortizesparza@smu.edu" style="color:inherit">gortizesparza@smu.edu</a> · Personal &amp; website requests: <a href="mailto:galy.ortiz.esp@gmail.com" style="color:inherit">galy.ortiz.esp@gmail.com</a></p>
 </div></section>
-<footer><div class="in"><span>© 2026 Galilea Ortiz Esparza</span><span>Dallas, Texas · Designed and built with care</span></div></footer>
+<footer><div class="in"><span>© 2026 Galilea Ortiz Esparza</span><span>Dallas, Texas · Designed and built with care · <a href="https://www.instagram.com/galilea.zip/">@galilea.zip</a></span></div></footer>
 <style>
 .nowplay{margin-top:26px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#fff4f6,#fff);border:1px solid #ffd3dc;box-shadow:0 20px 50px -30px rgba(150,10,45,.45)}
 .nowplay iframe{display:block;border-radius:14px;border:0}
@@ -640,6 +647,90 @@ b.addEventListener('click',()=>{const open=m.hidden;
   m.hidden=!open;b.setAttribute('aria-expanded',open);l.textContent=open?'Hide player':'Play my playlist'});
 // hide the floating button while the request form is on screen so it never covers Send
 const req=document.getElementById('request');if(req&&'IntersectionObserver' in window){new IntersectionObserver(e=>{document.getElementById('mfab').style.display=e[0].isIntersecting&&m.hidden?'none':''},{threshold:.15}).observe(req)}
+})();
+</script>
+
+<style>
+/* ===== Motion layer: Instagram card, ticker, progress bar, hero entrance, scroll reveals ===== */
+.navig{display:grid!important;place-items:center;width:42px;height:42px;padding:0!important}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:70;background:var(--om);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+/* ticker */
+.tick{overflow:hidden;border-block:1px solid var(--line);background:#1a1220;color:#fff;padding:12px 0;white-space:nowrap}
+.tick-t{display:inline-flex;gap:26px;animation:tick 38s linear infinite;font:600 15px Outfit,sans-serif;letter-spacing:.02em}
+.tick-t span:nth-child(even){color:#ff7a91}
+.tick:hover .tick-t{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* hero entrance */
+.hero .hi,.hero h1,.hero .lede,.hero .btns,.hero .svc,.hero .facts{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.hero h1{animation-delay:.12s}.hero .lede{animation-delay:.24s}.hero .btns{animation-delay:.36s}.hero .svc{animation-delay:.48s}.hero .facts{animation-delay:.58s}
+.hero .arch{animation:pop 1s cubic-bezier(.2,.9,.25,1.15) .15s both}
+.hero .chip{animation:chipin .6s cubic-bezier(.2,.9,.25,1.3) both,bob 4s ease-in-out .9s infinite alternate}
+.hero .c1{animation-delay:.6s,.9s}.hero .c2{animation-delay:.75s,-.4s}.hero .c3{animation-delay:.9s,-1.7s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(30px)}}
+@keyframes chipin{from{opacity:0;scale:.5}}
+.hero h1 em{background:linear-gradient(100deg,#ff2d55,#c8102e,#ff7a59,#ff2d55);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.hero::before{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-6vw,8vw) scale(1.12)}}
+.pic{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+/* button shine */
+.b.p{position:relative;overflow:hidden}
+.b.p::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.b.p:hover::after{transform:translateX(120%)}
+/* scroll reveal (only when JS is running, so nothing stays hidden without it) */
+.rv-on .rv{opacity:0;translate:0 34px;transition:opacity .8s cubic-bezier(.2,.8,.2,1),translate .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv-on .rv.seen{opacity:1;translate:0 0}
+/* tilt */
+.tilt{transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform}
+/* Instagram card */
+.igc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:6px;padding:14px 16px;border-radius:20px;background:#fff;border:1px solid #ffd3dc;text-decoration:none;box-shadow:0 18px 40px -26px rgba(150,10,45,.55);transition:transform .2s,box-shadow .2s}
+.igc:hover{transform:translateY(-3px);box-shadow:0 24px 46px -24px rgba(150,10,45,.6)}
+.igav{position:relative;width:58px;height:58px;border-radius:50%;display:grid;place-items:center}
+.igav::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff2d55,#ff7a59,#ffd36b,#c8102e,#ff2d55);animation:spin 4s linear infinite}
+.igav::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#fff}
+.igav .sig{position:relative;z-index:1;font-size:32px;line-height:1;margin-top:-4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.igtx b{display:block;font-size:17px}
+.igtx small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.igbtn{padding:9px 14px;border-radius:99px;background:var(--om);color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+@media(max-width:420px){.igc{grid-template-columns:auto minmax(0,1fr)}.igbtn{grid-column:1/-1;text-align:center}}
+footer a{color:var(--red);font-weight:600;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.prog{display:none}.tick-t{animation:none}}
+</style>
+<script>
+(()=>{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// scroll progress bar
+const bar=document.getElementById('prog');let tk=0;
+const prog=()=>{tk=0;const h=document.documentElement;const p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);bar.style.transform='scaleX('+Math.min(1,p)+')'};
+addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(prog)}},{passive:true});prog();
+if(still||!('IntersectionObserver' in window))return;
+// scroll reveals, staggered within each group
+document.documentElement.classList.add('rv-on');
+const groups=['.band h2','.band .eyebrow','.wh p','.feat','.gapp','.xr','.grid3 .pc','.sites .lede2','.inc li','.steps3 div','.ex > *','.pcard','.pnote','.req','.ab p','.nowplay','.val','.job','.lc','.sg > div','.pills span','.edu','.ct .btns','.ct .mail'];
+groups.forEach(sel=>{let i=0,last=null;document.querySelectorAll(sel).forEach(el=>{if(el.closest('.hero'))return;
+  if(el.parentElement!==last){i=0;last=el.parentElement}
+  el.classList.add('rv');el.style.setProperty('--d',Math.min(i++,8)*(sel==='.pills span'?.04:.09)+'s')})});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// count-up numbers
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const el=e.target,m=el.textContent.match(/^(\D*)([\d.]+)(.*)$/);if(!m)return;const end=parseFloat(m[2]),t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/1400),v=end*(1-Math.pow(1-k,3));el.textContent=m[1]+(k<1?Math.round(v):m[2])+m[3];if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll('.nums b,.lc .n').forEach(n=>{if(/\d/.test(n.textContent))cio.observe(n)});
+// gentle 3D tilt on cards (mouse only)
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.querySelectorAll('.pcard,.val,.lc,.steps3 div').forEach(c=>{c.classList.add('tilt');
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform='perspective(700px) rotateX('+(-y*8)+'deg) rotateY('+(x*10)+'deg) translateY(-4px)'});
+    c.addEventListener('pointerleave',()=>{c.style.transform=''})});
+  // headshot arch leans toward the cursor
+  const arch=document.querySelector('.pic'),hero=document.querySelector('.hero');
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    arch.style.transform='perspective(900px) rotateY('+(x*10)+'deg) rotateX('+(-y*8)+'deg)'});
+  hero.addEventListener('pointerleave',()=>{arch.style.transform=''});
+}
 })();
 </script>
 </body>
